@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script src="./script.js" defer></script>
+    <title>Hallownest Archives</title>
+</head>
+<body>
+    <div class="site-shell">
+        <!-- Cenário de Fundo -->
+        <div class="background-scene"></div>
+        <div class="background-vignette"></div>
+
+        <!-- Moldura Principal -->
+        <div class="page-frame container-fluid px-0">
+            <!-- Ornamentos dos Cantos -->
+            <div class="corner corner--tl"></div>
+            <div class="corner corner--tr"></div>
+            <div class="corner corner--bl"></div>
+            <div class="corner corner--br"></div>
+
+            <!-- Cabeçalho -->
+            <header class="header container-fluid">
+                <div class="row align-items-center w-100 mx-0 g-3">
+                    <div class="col-12 col-md-4 col-lg-3 d-flex justify-content-center justify-content-md-start">
+                        <a href="./index.html" class="brand text-decoration-none">
+                            <span class="brand__copy">
+                                <img src="./image/Hallownest Archiveswiki Hollow knight.png" alt="Logo Hallownest Archives" style="max-height: 40px; width: auto;">
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="form" class="col-12 col-md-5 col-lg-6">
+                        <form class="search w-100" action="#" method="get">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                            </svg>
+                            <input type="text" placeholder="Pesquise na Wiki" aria-label="Pesquise na Wiki">
+                            <kbd>/</kbd>
+                        </form>
+                    </div>
+
+                    <div class="col-12 col-md-3 col-lg-3 d-flex justify-content-center justify-content-md-end">
+                        <a href="#login" class="login_btn login-btn text-decoration-none">
+                            <span>✦</span> Login
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Barra de Navegação (Abas) -->
+            <nav class="sub_nav navigation d-flex justify-content-center align-items-center">
+                <a href="./index.html" class="active">Página Principal</a>
+                <span></span>
+                <a href="#discussoes">Discussões</a>
+            </nav>
+
+            <!-- Conteúdo Principal -->
+            <main id="corpo">
+                <!-- Artigos em Destaque -->
+                <section id="artigo" class="featured container-fluid">
+                    <div class="section-heading">
+                        <p>Crônicas do Reino</p>
+                        <h2>Artigos em Destaque</h2>
+                        <div class="ornamental-rule ornamental-rule--compact">
+                            <span></span><i>◆</i><span></span>
+                        </div>
+                    </div>
+
+                    <div id="destaque" class="row g-4">
+                        <div class="col-12 col-lg-7">
+                            <article class="feature-card h-100">
+                                <div class="feature-card__shade"></div>
+                                <div class="feature-card__content">
+                                    <small>Destaque I</small>
+                                    <h3>O Receptáculo Vazio</h3>
+                                    <p>Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.</p>
+                                    <button type="button">Ler artigo <span>→</span></button>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-12 col-lg-5">
+                            <article class="feature-card feature-card--lore h-100">
+                                <span class="feature-card__number" aria-hidden="true">II</span>
+                                <div class="feature-card__content">
+                                    <small>Destaque II</small>
+                                    <h3>A Infecção</h3>
+                                    <p>Os registros da luz esquecida que consumiu as mentes dos insetos do reino.</p>
+                                    <button type="button">Ler artigo <span>→</span></button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categorias -->
+                <section id="categorias" class="explore container-fluid">
+                    <div class="section-heading">
+                        <p>Arquivos</p>
+                        <h2>Explorar Categorias</h2>
+                        <div class="ornamental-rule ornamental-rule--compact">
+                            <span></span><i>◆</i><span></span>
+                        </div>
+                    </div>
+
+                    <div class="category-grid row g-0">
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="json_btn w-100 h-100" id="cavaleiro">
+                                <img src="" alt="Cavaleiro">
+                                <strong>Cavaleiro</strong>
+                                <small>Habilidades e Ferrão</small>
+                            </button>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="json_btn w-100 h-100" id="historia">
+                                <img src="" alt="Historia">
+                                <strong>História</strong>
+                                <small>Lore e Cronologia</small>
+                            </button>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="json_btn w-100 h-100" id="mapa">
+                                <img src="" alt="Mapa">
+                                <strong>Mapa</strong>
+                                <small>Regiões e Biomas</small>
+                            </button>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="json_btn w-100 h-100" id="amuletos">
+                                <img src="" alt="Amuletos">
+                                <strong>Amuletos</strong>
+                                <small>Relíquias e Encaixes</small>
+                            </button>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="json_btn w-100 h-100" id="bestiario">
+                                <img src="" alt="Bestiario">
+                                <strong>Bestiário</strong>
+                                <small>Diário do Caçador</small>
+                            </button>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <button type="button" class="json_btn w-100 h-100" id="personagens">
+                                <img src="" alt="Personagens">
+                                <strong>Personagens</strong>
+                                <small>Habitantes e Chefes</small>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Rodapé -->
+            <footer id="rodape" class="container-fluid">
+                <div class="footer__crest" aria-hidden="true">❖</div>
+                <p>Nenhum custo é alto demais.</p>
+                <small>&copy; 2026 Uriel Fellype e Matheus Logan. Todos os direitos reservados</small>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

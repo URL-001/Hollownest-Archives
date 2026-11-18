@@ -1,0 +1,13 @@
+-Título do Projeto: Hollownest Archives
+
+-Equipe: - Uriel Fellype de Oliveira
+         - Matheus Logan Bernardes Ferreira
+
+-Descrição das funcionalidades:
+    - Sinopse do jogo.
+    - Pequeno resumo da história.
+    - Listagem dos personagens.
+    - Sistema de pesquisa.
+    - Filtros de categoria.
+    - Sistema de favoritos.
+    - Formulario para envio de sugestões e correções.
