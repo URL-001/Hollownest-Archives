@@ -29,7 +29,7 @@
                     <div class="col-12 col-md-4 col-lg-3 d-flex justify-content-center justify-content-md-start">
                         <a href="./index.html" class="brand text-decoration-none">
                             <span class="brand__copy">
-                                <img src="./image/Hallownest Archiveswiki Hollow knight.png" alt="Logo Hallownest Archives" style="max-height: 40px; width: auto;">
+                                <img src="./image/Hallownest Archiveswiki Hollow knight.png" alt="Logo Hallownest Archives">
                             </span>
                         </a>
                     </div>
@@ -46,7 +46,7 @@
                     </div>
 
                     <div class="col-12 col-md-3 col-lg-3 d-flex justify-content-center justify-content-md-end">
-                        <a href="#login" class="login_btn login-btn text-decoration-none">
+                        <a href="#login" class="login_btn login-btn text-decoration-none" data-bs-toggle="modal" data-bs-target="#loginModal">
                             <span>✦</span> Login
                         </a>
                     </div>
@@ -58,6 +58,10 @@
                 <a href="./index.html" class="active">Página Principal</a>
                 <span></span>
                 <a href="#discussoes">Discussões</a>
+                <span></span>
+                <a href="#favoritos">Favoritos</a>
+                <span></span>
+                <a href="#feddback">Feedback</a>
             </nav>
 
             <!-- Conteúdo Principal -->
@@ -155,6 +159,39 @@
                 <p>Nenhum custo é alto demais.</p>
                 <small>&copy; 2026 Uriel Fellype e Matheus Logan. Todos os direitos reservados</small>
             </footer>
+        </div>
+    </div>
+
+    <!-- Modal de Login fora de .site-shell para evitar bloqueio de z-index/backdrop -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content login-modal">
+                <button type="button" class="btn-close btn-close-white modal-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+
+                <div class="modal-crest" aria-hidden="true">❖</div>
+                <small>Acesso aos Arquivos</small>
+                <h2 id="loginModalLabel">Entrar</h2>
+
+                <div class="ornamental-rule">
+                    <span></span><i>◆</i><span></span>
+                </div>
+
+                <form id="loginForm">
+                    <label>
+                        Usuário ou E-mail
+                        <input type="text" id="loginUser" placeholder="Ex: hornet@hallownest.org" required>
+                    </label>
+
+                    <label>
+                        Senha
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </label>
+
+                    <button type="submit">Acessar Acervo</button>
+                </form>
+
+                <p id="loginFeedback">Apenas portadores autorizados podem editar registros.</p>
+            </div>
         </div>
     </div>
 </body>
