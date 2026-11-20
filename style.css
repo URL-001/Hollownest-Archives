@@ -612,13 +612,7 @@ footer small {
 
 @media (max-width: 900px) {
   .header {
-    grid-template-columns: 1fr minmax(240px, 360px) auto;
-    gap: 18px;
     padding-inline: 24px;
-  }
-
-  .brand {
-    justify-self: start;
   }
 
   .brand__copy small,
