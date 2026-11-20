@@ -73,21 +73,21 @@
                         <div class="hero__eyebrow">
                             <span></span> Arquivos do Reino Caído <span></span>
                         </div>
-    
+
                         <h1>
                             Bem-vindo a
                             <span>Hallownest</span>
                         </h1>
-    
+
                         <div class="ornamental-rule">
                             <span></span><i>◆</i><span></span>
                         </div>
-    
+
                         <p>
                             Explore a história, os habitantes e os mistérios de um reino esquecido sob a terra. 
                             Esta enciclopédia é feita por fãs, para todos os viajantes.
                         </p>
-    
+
                         <a href="#artigo" class="hero__cta">
                             Começar a explorar <span>↓</span>
                         </a>
@@ -143,37 +143,37 @@
                         <div class="category-grid row g-3">
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="cavaleiro">
-                                    <img src="./image/O Cavaleiro.png" alt="Cavaleiro">
+                                    <img src="./image/ocavaleiro.png" alt="Cavaleiro">
                                 </button>
                             </div>
 
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="historia">
-                                    <img src="./image/História.png" alt="Historia">
+                                    <img src="./image/historia.png" alt="Historia">
                                 </button>
                             </div>
 
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="mapa">
-                                    <img src="./image/Mapa.png" alt="Mapa">
+                                    <img src="./image/mapa.png" alt="Mapa">
                                 </button>
                             </div>
 
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="amuletos">
-                                    <img src="./image/Amuletos.png" alt="Amuletos">
+                                    <img src="./image/amuletos.png" alt="Amuletos">
                                 </button>
                             </div>
 
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="bestiario">
-                                    <img src="./image/Bestiario.png" alt="Bestiario">
+                                    <img src="./image/bestiario.png" alt="Bestiario">
                                 </button>
                             </div>
 
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="personagens">
-                                    <img src="./image/Personagens.png" alt="Personagens">
+                                    <img src="./image/personagens.png" alt="Personagens">
                                 </button>
                             </div>
                         </div>
@@ -181,16 +181,65 @@
                 </div>
 
                 <!-- Aba Discussões (fica oculta até ser clicada) -->
-                <section id="discussoes" data-tab-panel="discussoes" class="featured container-fluid d-none">
+                <section id="discussoes" data-tab-panel="discussoes" class="discussions-section container-fluid d-none">
                     <div class="section-heading">
-                        <p>Salão dos Arquivos</p>
-                        <h2>Discussões</h2>
+                        <p>Salão dos Viajantes</p>
+                        <h2>Discussões Recentes</h2>
                         <div class="ornamental-rule ornamental-rule--compact">
                             <span></span><i>◆</i><span></span>
                         </div>
                     </div>
 
-                    <p class="text-center">Teorias, lore e debates sobre os mistérios de Hallownest.</p>
+                    <!-- Formulário para criar novo post/tópico -->
+                    <form id="newDiscussionForm" class="discussion-composer mb-5">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="discussion-field">
+                                    <span>Título do Tópico</span>
+                                    <input type="text" id="discussionTitle" placeholder="Ex: Qual o chefe mais difícil do panteão?" required>
+                                </label>
+                            </div>
+                            <div class="col-12">
+                                <label class="discussion-field">
+                                    <span>Mensagem Inicial</span>
+                                    <textarea id="discussionBody" rows="2" placeholder="Escreva sua teoria, dúvida ou assunto..." required></textarea>
+                                </label>
+                            </div>
+                            <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <p id="discussionAuthNotice" class="discussion-comment__notice m-0"></p>
+                                <button type="submit" class="discussion-submit-btn">Publicar Tópico</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Lista de tópicos renderizada via JS -->
+                    <div id="discussionsList" class="discussions-list"></div>
+
+                    <!-- Painel de comentários do tópico selecionado -->
+                    <div id="discussionThreadBox" class="discussion-thread d-none mt-5">
+                        <div class="discussion-thread__header d-flex justify-content-between align-items-start gap-3">
+                            <div>
+                                <p class="discussion-thread__eyebrow" id="threadMeta"></p>
+                                <h3 id="threadTitle"></h3>
+                                <p class="discussion-thread__body" id="threadBody"></p>
+                            </div>
+                            <button type="button" id="closeThreadBtn" class="discussion-close-btn">Fechar</button>
+                        </div>
+
+                        <div id="threadCommentsList" class="discussion-comments"></div>
+
+                        <form id="commentForm" class="discussion-comment-form mt-4">
+                            <div class="row g-2">
+                                <div class="col-12 col-md-9">
+                                    <input type="text" id="commentText" placeholder="Escreva um comentário..." required>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <button type="submit" class="discussion-submit-btn w-100">Comentar</button>
+                                </div>
+                            </div>
+                            <p id="commentAuthNotice" class="discussion-comment__notice mt-2"></p>
+                        </form>
+                    </div>
                 </section>
 
                 <!-- Aba Favoritos (fica oculta até ser clicada) -->
