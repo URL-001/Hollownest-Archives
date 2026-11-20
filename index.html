@@ -29,7 +29,7 @@
                     <div class="col-12 col-md-4 col-lg-3 d-flex justify-content-center justify-content-md-start">
                         <a href="./index.html" class="brand text-decoration-none">
                             <span class="brand__copy">
-                                <img src="./image/logo.png" alt="Logo Hallownest Archives">
+                                <img src="./image/Hallownest Archiveswiki Hollow knight.png" alt="Logo Hallownest Archives">
                             </span>
                         </a>
                     </div>
@@ -55,101 +55,143 @@
 
             <!-- Barra de Navegação (Abas) -->
             <nav class="sub_nav navigation d-flex justify-content-center align-items-center">
-                <a href="./index.html" class="active">Página Principal</a>
+                <a href="#pagina-principal" class="active" data-tab="principal">Página Principal</a>
                 <span></span>
-                <a href="#discussoes">Discussões</a>
+                <a href="#discussoes" data-tab="discussoes">Discussões</a>
                 <span></span>
-                <a href="#favoritos">Favoritos</a>
+                <a href="#favoritos" data-tab="favoritos">Favoritos</a>
                 <span></span>
-                <a href="#feddback">Feedback</a>
+                <a href="#feedback" data-tab="feedback">Feedback</a>
             </nav>
 
             <!-- Conteúdo Principal -->
-            <main id="corpo">
-                <!-- Artigos em Destaque -->
-                <section id="artigo" class="featured container-fluid">
+            <main>
+                <!-- Conteúdo exclusivo da Página Principal -->
+                <div id="corpo" data-tab-panel="principal">
+                    <!-- Artigos em Destaque -->
+                    <section id="artigo" class="featured container-fluid">
+                        <div class="section-heading">
+                            <p>Crônicas do Reino</p>
+                            <h2>Artigos em Destaque</h2>
+                            <div class="ornamental-rule ornamental-rule--compact">
+                                <span></span><i>◆</i><span></span>
+                            </div>
+                        </div>
+
+                        <div id="destaque" class="row g-4">
+                            <div class="col-12 col-lg-7">
+                                <article class="feature-card h-100">
+                                    <div class="feature-card__shade"></div>
+                                    <div class="feature-card__content">
+                                        <small>Destaque I</small>
+                                        <h3>O Receptáculo Vazio</h3>
+                                        <p>Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.</p>
+                                        <button type="button">Ler artigo <span>→</span></button>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-12 col-lg-5">
+                                <article class="feature-card feature-card--lore h-100">
+                                    <span class="feature-card__number" aria-hidden="true">II</span>
+                                    <div class="feature-card__content">
+                                        <small>Destaque II</small>
+                                        <h3>A Infecção</h3>
+                                        <p>Os registros da luz esquecida que consumiu as mentes dos insetos do reino.</p>
+                                        <button type="button">Ler artigo <span>→</span></button>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Categorias -->
+                    <section id="categorias" class="explore container-fluid">
+                        <div class="section-heading">
+                            <p>Arquivos</p>
+                            <h2>Explorar Categorias</h2>
+                            <div class="ornamental-rule ornamental-rule--compact">
+                                <span></span><i>◆</i><span></span>
+                            </div>
+                        </div>
+
+                        <div class="category-grid row g-3">
+                            <div class="col-6 col-md-4">
+                                <button type="button" class="json_btn w-100 h-100" id="cavaleiro">
+                                    <img src="./image/O Cavaleiro.png" alt="Cavaleiro">
+                                </button>
+                            </div>
+
+                            <div class="col-6 col-md-4">
+                                <button type="button" class="json_btn w-100 h-100" id="historia">
+                                    <img src="./image/História.png" alt="Historia">
+                                </button>
+                            </div>
+
+                            <div class="col-6 col-md-4">
+                                <button type="button" class="json_btn w-100 h-100" id="mapa">
+                                    <img src="./image/Mapa.png" alt="Mapa">
+                                </button>
+                            </div>
+
+                            <div class="col-6 col-md-4">
+                                <button type="button" class="json_btn w-100 h-100" id="amuletos">
+                                    <img src="./image/Amuletos.png" alt="Amuletos">
+                                </button>
+                            </div>
+
+                            <div class="col-6 col-md-4">
+                                <button type="button" class="json_btn w-100 h-100" id="bestiario">
+                                    <img src="./image/Bestiario.png" alt="Bestiario">
+                                </button>
+                            </div>
+
+                            <div class="col-6 col-md-4">
+                                <button type="button" class="json_btn w-100 h-100" id="personagens">
+                                    <img src="./image/Personagens.png" alt="Personagens">
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Aba Discussões (fica oculta até ser clicada) -->
+                <section id="discussoes" data-tab-panel="discussoes" class="featured container-fluid d-none">
                     <div class="section-heading">
-                        <p>Crônicas do Reino</p>
-                        <h2>Artigos em Destaque</h2>
+                        <p>Salão dos Arquivos</p>
+                        <h2>Discussões</h2>
                         <div class="ornamental-rule ornamental-rule--compact">
                             <span></span><i>◆</i><span></span>
                         </div>
                     </div>
 
-                    <div id="destaque" class="row g-4">
-                        <div class="col-12 col-lg-7">
-                            <article class="feature-card h-100">
-                                <div class="feature-card__shade"></div>
-                                <div class="feature-card__content">
-                                    <small>Destaque I</small>
-                                    <h3>O Receptáculo Vazio</h3>
-                                    <p>Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.</p>
-                                    <button type="button">Ler artigo <span>→</span></button>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-12 col-lg-5">
-                            <article class="feature-card feature-card--lore h-100">
-                                <span class="feature-card__number" aria-hidden="true">II</span>
-                                <div class="feature-card__content">
-                                    <small>Destaque II</small>
-                                    <h3>A Infecção</h3>
-                                    <p>Os registros da luz esquecida que consumiu as mentes dos insetos do reino.</p>
-                                    <button type="button">Ler artigo <span>→</span></button>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
+                    <p class="text-center">Teorias, lore e debates sobre os mistérios de Hallownest.</p>
                 </section>
 
-                <!-- Categorias -->
-                <section id="categorias" class="explore container-fluid">
+                <!-- Aba Favoritos (fica oculta até ser clicada) -->
+                <section id="favoritos" data-tab-panel="favoritos" class="featured container-fluid d-none">
                     <div class="section-heading">
-                        <p>Arquivos</p>
-                        <h2>Explorar Categorias</h2>
+                        <p>Acervo Pessoal</p>
+                        <h2>Favoritos</h2>
                         <div class="ornamental-rule ornamental-rule--compact">
                             <span></span><i>◆</i><span></span>
                         </div>
                     </div>
 
-                    <div class="category-grid row g-3">
-                        <div class="col-6 col-md-4">
-                            <button type="button" class="json_btn w-100 h-100" id="cavaleiro">
-                                <img src="./image/ocavaleiro.png" alt="Cavaleiro">
-                            </button>
-                        </div>
+                    <p class="text-center" id="favoritosLista">Nenhum registro favoritado no momento.</p>
+                </section>
 
-                        <div class="col-6 col-md-4">
-                            <button type="button" class="json_btn w-100 h-100" id="historia">
-                                <img src="./image/historia.png" alt="Historia">
-                            </button>
-                        </div>
-
-                        <div class="col-6 col-md-4">
-                            <button type="button" class="json_btn w-100 h-100" id="mapa">
-                                <img src="./image/mapa.png" alt="Mapa">
-                            </button>
-                        </div>
-
-                        <div class="col-6 col-md-4">
-                            <button type="button" class="json_btn w-100 h-100" id="amuletos">
-                                <img src="./image/mapa.png" alt="Amuletos">
-                            </button>
-                        </div>
-
-                        <div class="col-6 col-md-4">
-                            <button type="button" class="json_btn w-100 h-100" id="bestiario">
-                                <img src="./image/bestiario.png" alt="Bestiario">
-                            </button>
-                        </div>
-
-                        <div class="col-6 col-md-4">
-                            <button type="button" class="json_btn w-100 h-100" id="personagens">
-                                <img src="./image/personagens.png" alt="Personagens">
-                            </button>
+                <!-- Aba Feedback (fica oculta até ser clicada) -->
+                <section id="feedback" data-tab-panel="feedback" class="featured container-fluid d-none">
+                    <div class="section-heading">
+                        <p>Registros da Comunidade</p>
+                        <h2>Feedback</h2>
+                        <div class="ornamental-rule ornamental-rule--compact">
+                            <span></span><i>◆</i><span></span>
                         </div>
                     </div>
+
+                    <p class="text-center">Envie sugestões, correções ou melhorias para o acervo.</p>
                 </section>
             </main>
 
