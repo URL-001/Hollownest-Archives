@@ -78,14 +78,14 @@ a {
   z-index: -2;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(1, 7, 10, 0.3) 0%, rgba(2, 10, 13, 0.76) 48%, #02080b 92%),
+    linear-gradient(180deg, rgba(1, 7, 10, 0.15) 0%, rgba(2, 10, 13, 0.45) 55%, #02080b 95%),
     radial-gradient(
-      circle at 50% 15%,
-      transparent 0 22%,
-      rgba(1, 6, 9, 0.22) 65%,
-      rgba(1, 5, 7, 0.94) 100%
+      circle at 50% 25%,
+      transparent 0 28%,
+      rgba(1, 6, 9, 0.15) 65%,
+      rgba(1, 5, 7, 0.85) 100%
     );
-  backdrop-filter: saturate(0.76);
+  backdrop-filter: saturate(0.85);
 }
 
 .page-frame {
@@ -94,7 +94,7 @@ a {
   min-height: 100vh;
   margin-inline: auto;
   border-inline: 1px solid rgba(203, 229, 225, 0.12);
-  background: linear-gradient(180deg, rgba(1, 10, 14, 0.2), rgba(2, 10, 13, 0.96) 68%);
+  background: linear-gradient(180deg, rgba(1, 10, 14, 0.05) 0%, rgba(2, 10, 13, 0.35) 50%, rgba(2, 10, 13, 0.96) 85%);
   box-shadow: 0 0 80px rgba(0, 0, 0, 0.44);
 }
 
