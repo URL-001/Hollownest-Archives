@@ -4,12 +4,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const loginBtn = document.querySelector(".login-btn");
     const modalElement = document.getElementById("loginModal");
 
+    const STORAGE_CONTAS = "hallownest_contas";
+    const STORAGE_USUARIO_ATIVO = "hallownest_user";
+
+    function obterContas() {
+        const dados = localStorage.getItem(STORAGE_CONTAS);
+        return dados ? JSON.parse(dados) : {};
+    }
+
+    function salvarContas(contas) {
+        localStorage.setItem(STORAGE_CONTAS, JSON.stringify(contas));
+    }
+
     function atualizarEstadoBotao() {
-        const usuarioSalvo = localStorage.getItem("hallownest_user");
+        const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
         if (!loginBtn) return;
 
-        if (usuarioSalvo) {
-            loginBtn.innerHTML = `<span>✦</span> ${usuarioSalvo} (Sair)`;
+        if (usuarioAtivo) {
+            loginBtn.innerHTML = `<span>✦</span> ${usuarioAtivo} (Sair)`;
             loginBtn.removeAttribute("data-bs-toggle");
             loginBtn.removeAttribute("data-bs-target");
         } else {
@@ -23,11 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (loginBtn) {
         loginBtn.addEventListener("click", (event) => {
-            const usuarioSalvo = localStorage.getItem("hallownest_user");
-            if (usuarioSalvo) {
+            const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
+            if (usuarioAtivo) {
                 event.preventDefault();
-                localStorage.removeItem("hallownest_user");
+                localStorage.removeItem(STORAGE_USUARIO_ATIVO);
                 atualizarEstadoBotao();
+                if (loginFeedback) {
+                    loginFeedback.textContent = "Você saiu da conta.";
+                }
             }
         });
     }
@@ -36,19 +51,55 @@ document.addEventListener("DOMContentLoaded", () => {
         loginForm.addEventListener("submit", (event) => {
             event.preventDefault();
 
-            const usuario = document.getElementById("loginUser").value.trim();
-            const senha = document.getElementById("loginPassword").value.trim();
+            const entradaUsuario = document.getElementById("loginUser").value.trim();
+            const senha = document.getElementById("loginPassword").value;
 
-            if (!usuario || !senha) {
-                loginFeedback.textContent = "Preencha usuário e senha para continuar.";
+            if (!entradaUsuario || !senha) {
+                if (loginFeedback) {
+                    loginFeedback.textContent = "Preencha usuário/e-mail e senha para continuar.";
+                }
                 return;
             }
 
-            const nomeExibicao = usuario.includes("@") ? usuario.split("@")[0] : usuario;
-            localStorage.setItem("hallownest_user", nomeExibicao);
-            atualizarEstadoBotao();
+            // Chave normalizada para verificar duplicidade sem diferenciar maiúsculas/minúsculas
+            const identificador = entradaUsuario.toLowerCase();
+            const nomeExibicao = entradaUsuario.includes("@")
+                ? entradaUsuario.split("@")[0]
+                : entradaUsuario;
 
-            loginFeedback.textContent = `Bem-vindo de volta, ${nomeExibicao}.`;
+            const contas = obterContas();
+
+            // 1. Verifica se a conta já existe
+            if (Object.prototype.hasOwnProperty.call(contas, identificador)) {
+                // Conta existe: valida a senha
+                if (contas[identificador].senha !== senha) {
+                    if (loginFeedback) {
+                        loginFeedback.textContent = "Senha incorreta para esta conta.";
+                    }
+                    return;
+                }
+
+                localStorage.setItem(STORAGE_USUARIO_ATIVO, contas[identificador].nomeExibicao);
+                atualizarEstadoBotao();
+
+                if (loginFeedback) {
+                    loginFeedback.textContent = `Bem-vindo de volta, ${contas[identificador].nomeExibicao}.`;
+                }
+            } else {
+                // 2. Conta não existe: cria uma nova conta e entra nela
+                contas[identificador] = {
+                    nomeExibicao: nomeExibicao,
+                    senha: senha,
+                    criadoEm: new Date().toISOString()
+                };
+                salvarContas(contas);
+                localStorage.setItem(STORAGE_USUARIO_ATIVO, nomeExibicao);
+                atualizarEstadoBotao();
+
+                if (loginFeedback) {
+                    loginFeedback.textContent = `Conta criada para ${nomeExibicao}. Bem-vindo ao acervo!`;
+                }
+            }
 
             setTimeout(() => {
                 const modalInstance = bootstrap.Modal.getInstance(modalElement);
@@ -56,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     modalInstance.hide();
                 }
                 loginForm.reset();
-            }, 700);
+            }, 900);
         });
     }
 });
