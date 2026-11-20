@@ -111,3 +111,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+const tabLinks = document.querySelectorAll(".sub_nav a[data-tab]");
+const tabPanels = document.querySelectorAll("[data-tab-panel]");
+
+function ativarAba(nomeAba) {
+    tabLinks.forEach((link) => {
+        link.classList.toggle("active", link.dataset.tab === nomeAba);
+    });
+
+    tabPanels.forEach((panel) => {
+        panel.classList.toggle("d-none", panel.dataset.tabPanel !== nomeAba);
+    });
+}
+
+tabLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const aba = link.dataset.tab;
+        if (aba) {
+            ativarAba(aba);
+        }
+    });
+});
