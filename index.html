@@ -25,6 +25,7 @@
 
             <!-- Cabeçalho -->
             <header class="header container-fluid">
+                <!-- Logo do site com link para a página inicial -->
                 <div class="row align-items-center w-100 mx-0 g-3">
                     <div class="col-12 col-md-4 col-lg-3 d-flex justify-content-center justify-content-md-start">
                         <a href="./index.html" class="brand text-decoration-none">
@@ -34,6 +35,7 @@
                         </a>
                     </div>
 
+                    <!-- Barra de Pesquisa -->
                     <div id="form" class="col-12 col-md-5 col-lg-6">
                         <form class="search w-100" action="#" method="get">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -41,10 +43,10 @@
                                 <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
                             </svg>
                             <input type="text" placeholder="Pesquise na Wiki" aria-label="Pesquise na Wiki">
-                            <kbd>/</kbd>
                         </form>
                     </div>
 
+                    <!-- Botão de login -->
                     <div class="col-12 col-md-3 col-lg-3 d-flex justify-content-center justify-content-md-end">
                         <a href="#login" class="login_btn login-btn text-decoration-none" data-bs-toggle="modal" data-bs-target="#loginModal">
                             <span>✦</span> Login
@@ -55,12 +57,16 @@
 
             <!-- Barra de Navegação (Abas) -->
             <nav class="sub_nav navigation d-flex justify-content-center align-items-center">
+                <!-- Aba principal -->
                 <a href="#pagina-principal" class="active" data-tab="principal">Página Principal</a>
                 <span></span>
+                <!-- Aba de discussões -->
                 <a href="#discussoes" data-tab="discussoes">Discussões</a>
                 <span></span>
+                <!-- Aba de favoritos -->
                 <a href="#favoritos" data-tab="favoritos">Favoritos</a>
                 <span></span>
+                <!-- Aba de feedbacks -->
                 <a href="#feedback" data-tab="feedback">Feedback</a>
             </nav>
 
@@ -141,36 +147,42 @@
                         </div>
 
                         <div class="category-grid row g-3">
+                            <!-- Botão que leva para html cavaleiro -->
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="cavaleiro">
                                     <img src="./image/ocavaleiro.png" alt="Cavaleiro">
                                 </button>
                             </div>
 
+                            <!-- Botão que leva para html historia -->
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="historia">
                                     <img src="./image/historia.png" alt="Historia">
                                 </button>
                             </div>
 
+                            <!-- Botão que leva para html mapa -->
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="mapa">
                                     <img src="./image/mapa.png" alt="Mapa">
                                 </button>
                             </div>
 
+                            <!-- Botão que leva para html amuletos -->
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="amuletos">
                                     <img src="./image/amuletos.png" alt="Amuletos">
                                 </button>
                             </div>
 
+                            <!-- Botão que leva para html bestiario -->
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="bestiario">
                                     <img src="./image/bestiario.png" alt="Bestiario">
                                 </button>
                             </div>
 
+                            <!-- Botão que leva para html personagens -->
                             <div class="col-6 col-md-4">
                                 <button type="button" class="json_btn w-100 h-100" id="personagens">
                                     <img src="./image/personagens.png" alt="Personagens">
@@ -243,6 +255,7 @@
                 </section>
 
                 <!-- Aba Favoritos (fica oculta até ser clicada) -->
+                 <!-- Em desenvolvimento -->
                 <section id="favoritos" data-tab-panel="favoritos" class="featured container-fluid d-none">
                     <div class="section-heading">
                         <p>Acervo Pessoal</p>
@@ -256,6 +269,7 @@
                 </section>
 
                 <!-- Aba Feedback (fica oculta até ser clicada) -->
+                 <!-- Em desenvolvimento -->
                 <section id="feedback" data-tab-panel="feedback" class="featured container-fluid d-none">
                     <div class="section-heading">
                         <p>Registros da Comunidade</p>
