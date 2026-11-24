@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS do bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Folha de estilos -->
     <link rel="stylesheet" href="./style.css">
+    <!-- JS do bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
     <script src="./script.js" defer></script>
     <title>Hallownest Archives</title>
 </head>
 <body>
     <div class="site-shell">
-        <!-- Cenário de Fundo -->
+        <!-- Cenário de fundo -->
         <div class="background-scene"></div>
         <div class="background-vignette"></div>
 
-        <!-- Moldura Principal -->
+        <!-- Moldura principal -->
         <div class="page-frame container-fluid px-0">
-            <!-- Ornamentos dos Cantos -->
+            <!-- Ornamentos dos cantos inferiores -->
             <div class="corner corner--tl"></div>
             <div class="corner corner--tr"></div>
             <div class="corner corner--bl"></div>
@@ -35,7 +38,7 @@
                         </a>
                     </div>
 
-                    <!-- Barra de Pesquisa -->
+                    <!-- Barra de pesquisa -->
                     <div id="form" class="col-12 col-md-5 col-lg-6">
                         <form class="search w-100" action="#" method="get">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -72,7 +75,7 @@
 
             <!-- Conteúdo Principal -->
             <main>
-                <!-- Conteúdo exclusivo da Página Principal -->
+                <!-- Conteúdo exclusivo da página principal -->
                 <div id="corpo" data-tab-panel="principal">
                     <!-- Painel de boas vindas -->
                     <section class="hero container-fluid">
@@ -99,7 +102,7 @@
                         </a>
                     </section>
 
-                    <!-- Artigos em Destaque -->
+                    <!-- Artigos em destaque -->
                     <section id="artigo" class="featured container-fluid">
                         <div class="section-heading">
                             <p>Crônicas do Reino</p>
@@ -110,6 +113,7 @@
                         </div>
 
                         <div id="destaque" class="row g-4">
+                            <!-- Card destaque 1 -->
                             <div class="col-12 col-lg-7">
                                 <article class="feature-card h-100">
                                     <div class="feature-card__shade"></div>
@@ -122,6 +126,7 @@
                                 </article>
                             </div>
 
+                            <!-- Card destaque 2 -->
                             <div class="col-12 col-lg-5">
                                 <article class="feature-card feature-card--lore h-100">
                                     <span class="feature-card__number" aria-hidden="true">II</span>
@@ -202,7 +207,7 @@
                         </div>
                     </div>
 
-                    <!-- Formulário para criar novo post/tópico -->
+                    <!-- Formulário para criar novo post -->
                     <form id="newDiscussionForm" class="discussion-composer mb-5">
                         <div class="row g-3">
                             <div class="col-12">
@@ -218,16 +223,17 @@
                                 </label>
                             </div>
                             <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <!-- Aviso dinâmico informando se o usuário está logado para postar -->
                                 <p id="discussionAuthNotice" class="discussion-comment__notice m-0"></p>
                                 <button type="submit" class="discussion-submit-btn">Publicar Tópico</button>
                             </div>
                         </div>
                     </form>
 
-                    <!-- Lista de tópicos renderizada via JS -->
+                    <!-- Lista de posts -->
                     <div id="discussionsList" class="discussions-list"></div>
 
-                    <!-- Painel de comentários do tópico selecionado -->
+                    <!-- Painel de comentários do post selecionado -->
                     <div id="discussionThreadBox" class="discussion-thread d-none mt-5">
                         <div class="discussion-thread__header d-flex justify-content-between align-items-start gap-3">
                             <div>
@@ -238,8 +244,10 @@
                             <button type="button" id="closeThreadBtn" class="discussion-close-btn">Fechar</button>
                         </div>
 
+                        <!-- Lista dinâmica de comentários do post aberto -->
                         <div id="threadCommentsList" class="discussion-comments"></div>
 
+                        <!-- Formulário para adicionar um comentário no post aberto -->
                         <form id="commentForm" class="discussion-comment-form mt-4">
                             <div class="row g-2">
                                 <div class="col-12 col-md-9">
@@ -249,6 +257,7 @@
                                     <button type="submit" class="discussion-submit-btn w-100">Comentar</button>
                                 </div>
                             </div>
+                            <!-- Aviso dinâmico informando se o usuário está logado para comentar -->
                             <p id="commentAuthNotice" class="discussion-comment__notice mt-2"></p>
                         </form>
                     </div>
@@ -292,10 +301,11 @@
         </div>
     </div>
 
-    <!-- Modal de Login fora de .site-shell para evitar bloqueio de z-index/backdrop -->
+    <!-- Modal de login fora de .site-shell para evitar bloqueio de backdrop -->
     <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content login-modal">
+                <!-- Botão de fechar modal do bootstrap -->
                 <button type="button" class="btn-close btn-close-white modal-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
 
                 <div class="modal-crest" aria-hidden="true">❖</div>
@@ -306,6 +316,7 @@
                     <span></span><i>◆</i><span></span>
                 </div>
 
+                <!-- Formulário de autenticação e criação de conta -->
                 <form id="loginForm">
                     <label>
                         Usuário ou E-mail
@@ -320,6 +331,7 @@
                     <button type="submit">Acessar Acervo</button>
                 </form>
 
+                <!-- Mensagem dinâmica de retorno do login -->
                 <p id="loginFeedback">Apenas portadores autorizados podem editar registros.</p>
             </div>
         </div>
