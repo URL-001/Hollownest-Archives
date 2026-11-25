@@ -1,21 +1,27 @@
+// Aguarda o carregamento completo do DOM para configurar o sistema de login e contas
 document.addEventListener("DOMContentLoaded", () => {
+    // Seletores dos elementos do formulário e do modal de login
     const loginForm = document.getElementById("loginForm");
     const loginFeedback = document.getElementById("loginFeedback");
     const loginBtn = document.querySelector(".login-btn");
     const modalElement = document.getElementById("loginModal");
 
+    // Chaves utilizadas no localStorage para contas cadastradas e sessão ativa
     const STORAGE_CONTAS = "hallownest_contas";
     const STORAGE_USUARIO_ATIVO = "hallownest_user";
 
+    // Recupera o objeto de contas armazenadas no navegador
     function obterContas() {
         const dados = localStorage.getItem(STORAGE_CONTAS);
         return dados ? JSON.parse(dados) : {};
     }
 
+    // Salva o objeto atualizado de contas no localStorage
     function salvarContas(contas) {
         localStorage.setItem(STORAGE_CONTAS, JSON.stringify(contas));
     }
 
+    // Atualiza o botão superior entre "Login" (abre modal) e "Usuário (Sair)"
     function atualizarEstadoBotao() {
         const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
         if (!loginBtn) return;
@@ -31,8 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Inicializa o estado visual do botão ao abrir a página
     atualizarEstadoBotao();
 
+    // Se houver um usuário logado, clicar no botão realiza logout
     if (loginBtn) {
         loginBtn.addEventListener("click", (event) => {
             const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
@@ -47,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Valida o envio do formulário de login (entra em conta existente ou cria nova)
     if (loginForm) {
         loginForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -63,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Chave normalizada para verificar duplicidade sem diferenciar maiúsculas/minúsculas
             const identificador = entradaUsuario.toLowerCase();
+            // Extrai apenas o nome antes do '@' caso o usuário digite um e-mail
             const nomeExibicao = entradaUsuario.includes("@")
                 ? entradaUsuario.split("@")[0]
                 : entradaUsuario;
@@ -101,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
+            // Fecha o modal do Bootstrap automaticamente após 900ms
             setTimeout(() => {
                 const modalInstance = bootstrap.Modal.getInstance(modalElement);
                 if (modalInstance) {
@@ -112,9 +123,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+// ==================== Navegação entre abas ====================
+
+// Seleciona todos os links de navegação com data-tab e os painéis com data-tab-panel
 const tabLinks = document.querySelectorAll(".sub_nav a[data-tab]");
 const tabPanels = document.querySelectorAll("[data-tab-panel]");
 
+// Marca a aba clicada como ativa e oculta os demais painéis com d-none
 function ativarAba(nomeAba) {
     tabLinks.forEach((link) => {
         link.classList.toggle("active", link.dataset.tab === nomeAba);
@@ -125,6 +140,7 @@ function ativarAba(nomeAba) {
     });
 }
 
+// Intercepta os cliques nas abas para alternar o conteúdo sem recarregar a página
 tabLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
         event.preventDefault();
@@ -135,6 +151,9 @@ tabLinks.forEach((link) => {
     });
 });
 
+// ==================== Sistema de discussões e comentários ====================
+
+// Chaves do localStorage e referências aos elementos da aba discussões
 const STORAGE_DISCUSSOES = "hallownest_discussoes";
 const STORAGE_USUARIO_ATIVO = "hallownest_user";
 
@@ -146,15 +165,19 @@ const closeThreadBtn = document.getElementById("closeThreadBtn");
 const commentForm = document.getElementById("commentForm");
 const commentAuthNotice = document.getElementById("commentAuthNotice");
 
+// Armazena o ID do tópico atualmente aberto na caixa de comentários
 let topicoSelecionadoId = null;
 
+// Retorna o nome do usuário logado atualmente (ou null se não estiver logado)
 function obterUsuarioLogado() {
     return localStorage.getItem(STORAGE_USUARIO_ATIVO);
 }
 
+// Habilita ou bloqueia os formulários de postagem e comentário conforme o login
 function atualizarAvisosAuth() {
     const usuario = obterUsuarioLogado();
 
+    // Atualiza o formulário de criação de novo post
     if (newDiscussionForm && discussionAuthNotice) {
         const titleInput = document.getElementById("discussionTitle");
         const bodyInput = document.getElementById("discussionBody");
@@ -173,6 +196,7 @@ function atualizarAvisosAuth() {
         }
     }
 
+    // Atualiza o formulário de envio de comentários
     if (commentForm && commentAuthNotice) {
         const inputTexto = document.getElementById("commentText");
         const btnComentar = commentForm.querySelector("button[type='submit']");
@@ -189,29 +213,35 @@ function atualizarAvisosAuth() {
     }
 }
 
+// Retorna o array de posts salvos no localStorage (inicia vazio)
 function obterTopicos() {
     const salvo = localStorage.getItem(STORAGE_DISCUSSOES);
     return salvo ? JSON.parse(salvo) : [];
 }
 
+// Salva a lista atualizada de posts no localStorage
 function salvarTopicos(topicos) {
     localStorage.setItem(STORAGE_DISCUSSOES, JSON.stringify(topicos));
 }
 
+// Formata o texto de contagem de respostas no singular ou plural
 function formatarRespostas(quantidade) {
     return `${quantidade} ${quantidade === 1 ? "resposta" : "respostas"}`;
 }
 
+// Renderiza visualmente todos os posts na lista da aba discussões
 function renderizarTopicos() {
     if (!discussionsListEl) return;
     const topicos = obterTopicos();
     discussionsListEl.innerHTML = "";
 
+    // Exibe aviso quando ainda não existe nenhum post publicado
     if (topicos.length === 0) {
         discussionsListEl.innerHTML = `<p class="discussion-empty">Nenhuma discussão publicada ainda. Crie o primeiro tópico acima.</p>`;
         return;
     }
 
+    // Monta cada item da lista com losango, título, autor e contador de respostas
     topicos.forEach((topico) => {
         const item = document.createElement("button");
         item.type = "button";
@@ -235,6 +265,7 @@ function renderizarTopicos() {
     });
 }
 
+// Abre o post clicado e renderiza sua mensagem inicial e todos os comentários
 function abrirTopico(topicId) {
     const topicos = obterTopicos();
     const topico = topicos.find((t) => t.id === topicId);
@@ -269,6 +300,7 @@ function abrirTopico(topicId) {
     threadBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+// Registra o envio de um novo post vinculado à conta logada
 if (newDiscussionForm) {
     newDiscussionForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -303,6 +335,7 @@ if (newDiscussionForm) {
     });
 }
 
+// Registra o envio de um comentário no post aberto vinculado à conta logada
 if (commentForm) {
     commentForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -333,6 +366,7 @@ if (commentForm) {
     });
 }
 
+// Fecha a caixa de comentários do post aberto
 if (closeThreadBtn && threadBoxEl) {
     closeThreadBtn.addEventListener("click", () => {
         topicoSelecionadoId = null;
@@ -341,6 +375,7 @@ if (closeThreadBtn && threadBoxEl) {
     });
 }
 
+// Renderiza a lista inicial de posts e verifica o estado de login ao carregar
 renderizarTopicos();
 atualizarAvisosAuth();
 
