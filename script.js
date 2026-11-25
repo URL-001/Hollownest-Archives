@@ -121,7 +121,28 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 900);
         });
     }
-});
+    
+    // Mapeia o id de cada botão de categoria ao respectivo arquivo HTML
+    const rotasCategorias = {
+        cavaleiro: "./cavaleiro.html",
+        historia: "./historia.html",
+        mapa: "./mapa.html",
+        amuletos: "./amuletos.html",
+        bestiario: "./bestiario.html",
+        personagens: "./personagens.html"
+    };
+    
+    // Adiciona o redirecionamento ao clicar em cada botão da grade de categorias
+    Object.entries(rotasCategorias).forEach(([idBotao, destinoHtml]) => {
+        const botao = document.getElementById(idBotao);
+        if (botao) {
+            botao.addEventListener("click", () => {
+                window.location.href = destinoHtml;
+            });
+        }
+    });
+}); 
+
 
 // ==================== Navegação entre abas ====================
 
