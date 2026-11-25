@@ -121,15 +121,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 900);
         });
     }
-    
+
     // Mapeia o id de cada botão de categoria ao respectivo arquivo HTML
     const rotasCategorias = {
-        cavaleiro: "./cavaleiro.html",
-        historia: "./historia.html",
-        mapa: "./mapa.html",
-        amuletos: "./amuletos.html",
-        bestiario: "./bestiario.html",
-        personagens: "./personagens.html"
+        cavaleiro: "./categoria/cavaleiro.html",
+        historia: "./categoria/historia.html",
+        mapa: "./categoria/mapa.html",
+        amuletos: "./categoria/amuletos.html",
+        bestiario: "./categoria/bestiario.html",
+        personagens: "./categoria/personagens.html"
     };
     
     // Adiciona o redirecionamento ao clicar em cada botão da grade de categorias
