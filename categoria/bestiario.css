@@ -168,7 +168,7 @@ body {
 
 .bestiary-eyebrow {
   margin: 0 0 8px;
-  color: var(--gold);
+  color: var(--ink);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.28em;
@@ -334,20 +334,29 @@ body {
   padding: 22px 24px 26px;
 }
 
-.enemy-detail-block h3 {
-  margin: 0 0 6px;
-  color: var(--gold);
-  font-family: Cinzel, Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+/* Bloco de detalhes dos inimigos */
+.enemy-detail-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.enemy-detail-block img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
 }
 
 .enemy-detail-block p {
-  margin: 0;
-  color: #dce8e6;
-  font-size: 17px;
-  line-height: 1.5;
+  max-width: 65ch;
+  margin-top: 12px;
+}
+
+.enemy-detail-block img + p,
+.enemy-detail-block p + img {
+  margin-top: 14px;
 }
 
 /* Rodapé */
