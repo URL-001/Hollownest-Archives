@@ -1,0 +1,31 @@
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.background-scene {
+  position: fixed;
+  z-index: -3;
+  inset: 0;
+  background-color: #02070a;
+  background-image: url("./image/background.jpg"), radial-gradient(circle at 50% 30%, #082028 0%, #03090c 70%);
+  background-position: center 28%;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.background-vignette {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(1, 7, 10, 0.15) 0%, rgba(2, 10, 13, 0.45) 55%, #02080b 95%),
+    radial-gradient(
+      circle at 50% 25%,
+      transparent 0 28%,
+      rgba(1, 6, 9, 0.15) 65%,
+      rgba(1, 5, 7, 0.85) 100%
+    );
+  backdrop-filter: saturate(0.85);
+}
