@@ -1,11 +1,231 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hallownest Archives - Bestiario</title>
+    <!-- Bootstrap 5.3 via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Folha de estilos específica do Bestiário -->
+    <link rel="stylesheet" href="./bestiario.css">
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script src="./script.js" defer></script>
+    <title>Hallownest Archives - Bestiário</title>
 </head>
 <body>
-    <!-- Em desenvolvimento -->
+    <div class="site-shell">
+        <!-- Cenário de fundo do bestiario -->
+        <div class="background-scene"></div>
+        <div class="background-vignette"></div>
+
+        <div class="page-frame container-fluid px-0">
+            <!-- Ornamentos nos cantos -->
+            <div class="corner corner--tl"></div>
+            <div class="corner corner--tr"></div>
+            <div class="corner corner--bl"></div>
+            <div class="corner corner--br"></div>
+
+            <!-- Cabeçalho da página do Bestiário -->
+            <header class="bestiary-header container-fluid">
+                <div class="row align-items-center w-100 mx-0 g-3">
+                    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start">
+                        <a href="./index.html" class="back-link text-decoration-none">
+                            <span>←</span> Voltar à Wiki
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-md-4 text-center">
+                        <span class="bestiary-header__tag">Diário das Criaturas</span>
+                    </div>
+
+                    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
+                        <a href="./index.html#discussoes" class="login-btn text-decoration-none">
+                            <span>✦</span> Discussões
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Conteúdo principal -->
+            <main class="bestiary-main container-fluid">
+                <!-- Título e introdução -->
+                <section class="bestiary-hero text-center">
+                    <p class="bestiary-eyebrow">Registros de Hallownest</p>
+                    <h1>Bestiário</h1>
+                    <div class="ornamental-rule">
+                        <span></span><i>◆</i><span></span>
+                    </div>
+                    <p class="bestiary-intro">
+                        Anotações sobre as criaturas e abominações que habitam as ruínas do reino.
+                    </p>
+                </section>
+
+                <!-- Ficha dos inimigo -->
+                <section class="bestiary-entries container-fluid px-0">
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-6">
+                            <article class="enemy-card h-100">
+                                <div class="enemy-card__top row g-0 align-items-center">
+                                    <!-- Imagem do inimigo-->
+                                    <div class="col-12 col-sm-5">
+                                        <div class="enemy-portrait">
+                                            <img src="../image/pirmal_aspid.webp" alt="Rastejante" class="enemy-portrait__img">
+                                        </div>
+                                    </div>
+
+                                    <!-- Dados do inimigo -->
+                                    <div class="col-12 col-sm-7">
+                                        <div class="enemy-summary">
+                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <h2 class="enemy-summary__name">Aspid Primitivo</h2>
+                                            <p class="enemy-summary__location"><strong>Habitat:</strong> Caminhos Verdes / Encruzilhada Esquecida</p>
+
+                                            <ul class="enemy-stats list-unstyled mb-0">
+                                                <li><span>Vida</span><strong>35</strong></li>
+                                                <li><span>Dano</span><strong>1</strong></li>
+                                                <li><span>Geo</span><strong>6 - 8</strong></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Diário do caçador -->
+                                <div class="enemy-details">
+                                    <div class="enemy-detail-block">
+                                        <h3>Anotações do Diário</h3>
+                                        <p>
+                                            Pequeno inseto de casca frágil que avança em linha reta sem hesitação. Muitos perdem o senso de direção após serem tocados pela luz infecciosa.
+                                        </p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        
+                        <div class="col-12 col-lg-6">
+                            <article class="enemy-card h-100">
+                                <div class="enemy-card__top row g-0 align-items-center">
+                                    <!-- Imagem do inimigo-->
+                                    <div class="col-12 col-sm-5">
+                                        <div class="enemy-portrait">
+                                            <img src="./image/inimigos/sentinela.png" alt="Sentinela de Pedra" class="enemy-portrait__img">
+                                        </div>
+                                    </div>
+
+                                    <!-- Dados do inimigo -->
+                                    <div class="col-12 col-sm-7">
+                                        <div class="enemy-summary">
+                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <h2 class="enemy-summary__name">Folly</h2>
+                                            <p class="enemy-summary__location"><strong>Habitat:</strong> Cidade das Lágrimas</p>
+
+                                            <ul class="enemy-stats list-unstyled mb-0">
+                                                <li><span>Vida</span><strong>13</strong></li>
+                                                <li><span>Dano</span><strong>1</strong></li>
+                                                <li><span>Geo</span><strong>5 - 6</strong></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Diário do caçador -->
+                                <div class="enemy-details">
+                                    <div class="enemy-detail-block">
+                                        <h3>Anotações do Diário</h3>
+                                        <p>
+                                            Antigo defensor treinado para patrulhar os salões chuvosos do reino, mantendo sua postura rígida mesmo quando a mente já foi tomada.
+                                        </p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <article class="enemy-card h-100">
+                                <div class="enemy-card__top row g-0 align-items-center">
+                                    <!-- Imagem do inimigo-->
+                                    <div class="col-12 col-sm-5">
+                                        <div class="enemy-portrait">
+                                            <img src="./image/inimigos/sentinela.png" alt="Sentinela de Pedra" class="enemy-portrait__img">
+                                        </div>
+                                    </div>
+
+                                    <!-- Dados do inimigo -->
+                                    <div class="col-12 col-sm-7">
+                                        <div class="enemy-summary">
+                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <h2 class="enemy-summary__name">Rastejador de Cristal</h2>
+                                            <p class="enemy-summary__location"><strong>Habitat:</strong> Pico de Cristal</p>
+
+                                            <ul class="enemy-stats list-unstyled mb-0">
+                                                <li><span>Vida</span><strong>15</strong></li>
+                                                <li><span>Dano</span><strong>1</strong></li>
+                                                <li><span>Geo</span><strong>8 - 10</strong></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Diário do caçador -->
+                                <div class="enemy-details">
+                                    <div class="enemy-detail-block">
+                                        <h3>Anotações do Diário</h3>
+                                        <p>
+                                            Antigo defensor treinado para patrulhar os salões chuvosos do reino, mantendo sua postura rígida mesmo quando a mente já foi tomada.
+                                        </p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <article class="enemy-card h-100">
+                                <div class="enemy-card__top row g-0 align-items-center">
+                                    <!-- Imagem do inimigo-->
+                                    <div class="col-12 col-sm-5">
+                                        <div class="enemy-portrait">
+                                            <img src="./image/inimigos/sentinela.png" alt="Sentinela de Pedra" class="enemy-portrait__img">
+                                        </div>
+                                    </div>
+
+                                    <!-- Dados do inimigo -->
+                                    <div class="col-12 col-sm-7">
+                                        <div class="enemy-summary">
+                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <h2 class="enemy-summary__name">Mosca de Musgo</h2>
+                                            <p class="enemy-summary__location"><strong>Habitat:</strong> Caminho Verde</p>
+
+                                            <ul class="enemy-stats list-unstyled mb-0">
+                                                <li><span>Vida</span><strong>15</strong></li>
+                                                <li><span>Dano</span><strong>1</strong></li>
+                                                <li><span>Geo</span><strong>2 - 3</strong></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Diário do caçador -->
+                                <div class="enemy-details">
+                                    <div class="enemy-detail-block">
+                                        <h3>Anotações do Diário</h3>
+                                        <p>
+                                            Antigo defensor treinado para patrulhar os salões chuvosos do reino, mantendo sua postura rígida mesmo quando a mente já foi tomada.
+                                        </p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Rodapé -->
+            <footer class="bestiary-footer container-fluid">
+                <div class="footer__crest" aria-hidden="true">❖</div>
+                <p>Nenhum custo é alto demais.</p>
+                <small>&copy; 2026 Uriel Fellype e Matheus Logan. Todos os direitos reservados</small>
+            </footer>
+        </div>
+    </div>
 </body>
 </html>
