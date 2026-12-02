@@ -1,7 +1,7 @@
-/* Importação das fontes temáticas Cinzel (títulos) e Cormorant Garamond (textos) */
+/* Fontes temáticas do projeto */
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
-/* Paleta de cores e variáveis globais do tema */
+/* Variáveis de cor e tipografia */
 :root {
   color: #eef5f1;
   background: #03090c;
@@ -48,7 +48,7 @@ body {
   transform: scale(1.02);
 }
 
-/* Garante contraste sem esconder a textura do pergaminho */
+/* Vinheta suave para manter o contraste sobre o pergaminho */
 .background-vignette {
   position: fixed;
   z-index: -2;
@@ -59,7 +59,6 @@ body {
   backdrop-filter: saturate(1);
 }
 
-/* Moldura central */
 .page-frame {
   position: relative;
   width: min(100% - 32px, 1240px);
@@ -70,7 +69,6 @@ body {
   box-shadow: 0 0 80px rgba(0, 0, 0, 0.42);
 }
 
-/* Ornamentos decorativas */
 .corner {
   position: absolute;
   z-index: 3;
@@ -101,12 +99,29 @@ body {
   height: 52px;
 }
 
-.corner--tl { top: 0; left: 0; }
-.corner--tr { top: 0; right: 0; transform: rotate(90deg); }
-.corner--bl { bottom: 0; left: 0; transform: rotate(-90deg); }
-.corner--br { right: 0; bottom: 0; transform: rotate(180deg); }
+.corner--tl { 
+  top: 0; 
+  left: 0; 
+}
 
-/* Cabeçalho */
+.corner--tr { 
+  top: 0; 
+  right: 0; 
+  transform: rotate(90deg); 
+}
+
+.corner--bl { 
+  bottom: 0;
+  left: 0; 
+  transform: rotate(-90deg); 
+}
+
+.corner--br { 
+  right: 0; 
+  bottom: 0; 
+  transform: rotate(180deg); 
+}
+
 .bestiary-header {
   position: relative;
   z-index: 20;
@@ -154,7 +169,6 @@ body {
   text-transform: uppercase;
 }
 
-/* Área principal */
 .bestiary-main {
   padding: 56px 48px 76px;
 }
@@ -168,7 +182,7 @@ body {
 
 .bestiary-eyebrow {
   margin: 0 0 8px;
-  color: var(--ink);
+  color: var(--gold);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.28em;
@@ -219,7 +233,6 @@ body {
   line-height: 1.5;
 }
 
-/* Card de cada inimigo */
 .enemy-card {
   border: 1px solid rgba(199, 180, 124, 0.28);
   border-radius: 2px;
@@ -240,7 +253,6 @@ body {
   background: var(--panel-deep);
 }
 
-/* Espaço reservado para a imagem do inimigo */
 .enemy-portrait {
   display: flex;
   align-items: center;
@@ -260,7 +272,6 @@ body {
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
 }
 
-/* Resumo e estatísticas ao lado da imagem */
 .enemy-summary {
   padding: 22px 24px;
 }
@@ -294,7 +305,6 @@ body {
   font-weight: 600;
 }
 
-/* Mini-grade de atributos (Vida, Dano, Geo) */
 .enemy-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -327,14 +337,12 @@ body {
   font-weight: 600;
 }
 
-/* Detalhes do inimigo (lore e combate) */
 .enemy-details {
   display: grid;
   gap: 18px;
   padding: 22px 24px 26px;
 }
 
-/* Bloco de detalhes dos inimigos */
 .enemy-detail-block {
   display: flex;
   flex-direction: column;
@@ -359,7 +367,30 @@ body {
   margin-top: 14px;
 }
 
-/* Rodapé */
+.fav-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(199, 180, 124, 0.3);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-family: Cinzel, Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.fav-toggle-btn:hover,
+.fav-toggle-btn.is-favorited {
+  border-color: var(--aqua);
+  color: #ffffff;
+  background: rgba(132, 213, 207, 0.14);
+}
+
 .bestiary-footer {
   display: flex;
   min-height: 170px;
