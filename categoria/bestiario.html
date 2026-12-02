@@ -9,12 +9,12 @@
     <link rel="stylesheet" href="./bestiario.css">
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
-    <script src="./script.js" defer></script>
+    <script src="../script.js" defer></script>
     <title>Hallownest Archives - Bestiário</title>
 </head>
 <body>
     <div class="site-shell">
-        <!-- Cenário de fundo do bestiario -->
+        <!-- Cenário de fundo -->
         <div class="background-scene"></div>
         <div class="background-vignette"></div>
 
@@ -29,7 +29,7 @@
             <header class="bestiary-header container-fluid">
                 <div class="row align-items-center w-100 mx-0 g-3">
                     <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start">
-                        <a href="./index.html" class="back-link text-decoration-none">
+                        <a href="../index.html" class="back-link text-decoration-none">
                             <span>←</span> Voltar à Wiki
                         </a>
                     </div>
@@ -39,7 +39,7 @@
                     </div>
 
                     <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
-                        <a href="./index.html#discussoes" class="login-btn text-decoration-none">
+                        <a href="../index.html#discussoes" class="login-btn text-decoration-none">
                             <span>✦</span> Discussões
                         </a>
                     </div>
@@ -60,23 +60,35 @@
                     </p>
                 </section>
 
-                <!-- Ficha dos inimigo -->
+                <!-- Fichas dos inimigos -->
                 <section class="bestiary-entries container-fluid px-0">
                     <div class="row g-4">
+                        <!-- Aspid Primitivo -->
                         <div class="col-12 col-lg-6">
-                            <article class="enemy-card h-100">
+                            <article id="aspid-primitivo" class="enemy-card h-100">
                                 <div class="enemy-card__top row g-0 align-items-center">
-                                    <!-- Imagem do inimigo-->
                                     <div class="col-12 col-sm-5">
                                         <div class="enemy-portrait">
                                             <img src="../image/pirmal_aspid.webp" alt="Aspid Primitivo" class="enemy-portrait__img">
                                         </div>
                                     </div>
 
-                                    <!-- Dados do inimigo -->
                                     <div class="col-12 col-sm-7">
                                         <div class="enemy-summary">
-                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                                <span class="enemy-summary__class">Criatura Comum</span>
+                                                <button
+                                                    type="button"
+                                                    class="fav-toggle-btn"
+                                                    data-fav-id="bestiario-aspid-primitivo"
+                                                    data-fav-title="Aspid Primitivo"
+                                                    data-fav-category="Bestiário"
+                                                    data-fav-summary="Forma ancestral e selvagem dos Aspids nas bordas do mundo."
+                                                    data-fav-target="#aspid-primitivo"
+                                                >
+                                                    <span>♡</span> Favoritar
+                                                </button>
+                                            </div>
                                             <h2 class="enemy-summary__name">Aspid Primitivo</h2>
                                             <p class="enemy-summary__location"><strong>Habitat:</strong> Borda do Reino</p>
 
@@ -89,10 +101,8 @@
                                     </div>
                                 </div>
 
-                                <!-- Diário do caçador -->
                                 <div class="enemy-details">
                                     <div class="enemy-detail-block">
-                                        <h3>Anotações do Diário</h3>
                                         <img src="../image/hunterface.png" alt="">
                                         <p>
                                             Forma ancestral e selvagem dos Aspids. Se pensava que eles estavam extintos, mas reapareceram nas bordas do mundo. Estes inimigos cruéis te emboscarão e atacarão implacavelmente com seu veneno.
@@ -106,21 +116,32 @@
                             </article>
                         </div>
 
-                        
+                        <!-- Folly -->
                         <div class="col-12 col-lg-6">
-                            <article class="enemy-card h-100">
+                            <article id="folly" class="enemy-card h-100">
                                 <div class="enemy-card__top row g-0 align-items-center">
-                                    <!-- Imagem do inimigo-->
                                     <div class="col-12 col-sm-5">
                                         <div class="enemy-portrait">
                                             <img src="../image/folly.webp" alt="Folly" class="enemy-portrait__img">
                                         </div>
                                     </div>
 
-                                    <!-- Dados do inimigo -->
                                     <div class="col-12 col-sm-7">
                                         <div class="enemy-summary">
-                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                                <span class="enemy-summary__class">Criatura Comum</span>
+                                                <button
+                                                    type="button"
+                                                    class="fav-toggle-btn"
+                                                    data-fav-id="bestiario-folly"
+                                                    data-fav-title="Folly"
+                                                    data-fav-category="Bestiário"
+                                                    data-fav-summary="Outrora um inseto muito inteligente, agora inflado pelo mau uso de alma."
+                                                    data-fav-target="#folly"
+                                                >
+                                                    <span>♡</span> Favoritar
+                                                </button>
+                                            </div>
                                             <h2 class="enemy-summary__name">Folly</h2>
                                             <p class="enemy-summary__location"><strong>Habitat:</strong> Cidade das Lágrimas</p>
 
@@ -133,10 +154,8 @@
                                     </div>
                                 </div>
 
-                                <!-- Diário do caçador -->
                                 <div class="enemy-details">
                                     <div class="enemy-detail-block">
-                                        <h3>Anotações do Diário</h3>
                                         <img src="../image/hunterface.png" alt="">
                                         <p>
                                             Outrora um inseto muito inteligente, agora está inflado pelo mau uso de alma.
@@ -150,20 +169,32 @@
                             </article>
                         </div>
 
+                        <!-- Rastejador de Cristal -->
                         <div class="col-12 col-lg-6">
-                            <article class="enemy-card h-100">
+                            <article id="rastejador-cristal" class="enemy-card h-100">
                                 <div class="enemy-card__top row g-0 align-items-center">
-                                    <!-- Imagem do inimigo-->
                                     <div class="col-12 col-sm-5">
                                         <div class="enemy-portrait">
                                             <img src="../image/crystal_crawler.webp" alt="Rastejador de Cristal" class="enemy-portrait__img">
                                         </div>
                                     </div>
 
-                                    <!-- Dados do inimigo -->
                                     <div class="col-12 col-sm-7">
                                         <div class="enemy-summary">
-                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                                <span class="enemy-summary__class">Criatura Comum</span>
+                                                <button
+                                                    type="button"
+                                                    class="fav-toggle-btn"
+                                                    data-fav-id="bestiario-rastejador-cristal"
+                                                    data-fav-title="Rastejador de Cristal"
+                                                    data-fav-category="Bestiário"
+                                                    data-fav-summary="Dispara feixes de luz escaldantes dos cristais em suas costas enquanto rasteja."
+                                                    data-fav-target="#rastejador-cristal"
+                                                >
+                                                    <span>♡</span> Favoritar
+                                                </button>
+                                            </div>
                                             <h2 class="enemy-summary__name">Rastejador de Cristal</h2>
                                             <p class="enemy-summary__location"><strong>Habitat:</strong> Pico de Cristal</p>
 
@@ -176,10 +207,8 @@
                                     </div>
                                 </div>
 
-                                <!-- Diário do caçador -->
                                 <div class="enemy-details">
                                     <div class="enemy-detail-block">
-                                        <h3>Anotações do Diário</h3>
                                         <img src="../image/hunterface.png" alt="">
                                         <p>
                                             Dispara feixes de luz escaldantes dos cristais em suas costas enquanto rasteja por aí, aparentemente inconsciente.
@@ -193,20 +222,32 @@
                             </article>
                         </div>
 
+                        <!-- Mosca de Musgo -->
                         <div class="col-12 col-lg-6">
-                            <article class="enemy-card h-100">
+                            <article id="mosca-musgo" class="enemy-card h-100">
                                 <div class="enemy-card__top row g-0 align-items-center">
-                                    <!-- Imagem do inimigo-->
                                     <div class="col-12 col-sm-5">
                                         <div class="enemy-portrait">
                                             <img src="../image/mossfly.webp" alt="Mosca de Musgo" class="enemy-portrait__img">
                                         </div>
                                     </div>
 
-                                    <!-- Dados do inimigo -->
                                     <div class="col-12 col-sm-7">
                                         <div class="enemy-summary">
-                                            <span class="enemy-summary__class">Criatura Comum</span>
+                                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                                <span class="enemy-summary__class">Criatura Comum</span>
+                                                <button
+                                                    type="button"
+                                                    class="fav-toggle-btn"
+                                                    data-fav-id="bestiario-mosca-musgo"
+                                                    data-fav-title="Mosca de Musgo"
+                                                    data-fav-category="Bestiário"
+                                                    data-fav-summary="Criatura alada fraca que se cobre de folhas para parecer maior."
+                                                    data-fav-target="#mosca-musgo"
+                                                >
+                                                    <span>♡</span> Favoritar
+                                                </button>
+                                            </div>
                                             <h2 class="enemy-summary__name">Mosca de Musgo</h2>
                                             <p class="enemy-summary__location"><strong>Habitat:</strong> Caminho Verde</p>
 
@@ -219,10 +260,8 @@
                                     </div>
                                 </div>
 
-                                <!-- Diário do caçador -->
                                 <div class="enemy-details">
                                     <div class="enemy-detail-block">
-                                        <h3>Anotações do Diário</h3>
                                         <img src="../image/hunterface.png" alt="">
                                         <p>
                                             Criatura alada fraca que se cobre de folhas para parecer maior. Esconde-se na vegetação rasteira, fugindo se predadores se aproximarem.
