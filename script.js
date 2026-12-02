@@ -1,27 +1,22 @@
-// Aguarda o carregamento completo do DOM para configurar o sistema de login e contas
+// Aguarda o carregamento completo do DOM
 document.addEventListener("DOMContentLoaded", () => {
-    // Seletores dos elementos do formulário e do modal de login
     const loginForm = document.getElementById("loginForm");
     const loginFeedback = document.getElementById("loginFeedback");
     const loginBtn = document.querySelector(".login-btn");
     const modalElement = document.getElementById("loginModal");
 
-    // Chaves utilizadas no localStorage para contas cadastradas e sessão ativa
     const STORAGE_CONTAS = "hallownest_contas";
     const STORAGE_USUARIO_ATIVO = "hallownest_user";
 
-    // Recupera o objeto de contas armazenadas no navegador
     function obterContas() {
         const dados = localStorage.getItem(STORAGE_CONTAS);
         return dados ? JSON.parse(dados) : {};
     }
 
-    // Salva o objeto atualizado de contas no localStorage
     function salvarContas(contas) {
         localStorage.setItem(STORAGE_CONTAS, JSON.stringify(contas));
     }
 
-    // Atualiza o botão superior entre "Login" (abre modal) e "Usuário (Sair)"
     function atualizarEstadoBotao() {
         const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
         if (!loginBtn) return;
@@ -37,10 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Inicializa o estado visual do botão ao abrir a página
     atualizarEstadoBotao();
 
-    // Se houver um usuário logado, clicar no botão realiza logout
     if (loginBtn) {
         loginBtn.addEventListener("click", (event) => {
             const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
@@ -55,7 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Valida o envio do formulário de login (entra em conta existente ou cria nova)
     if (loginForm) {
         loginForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -70,18 +62,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // Chave normalizada para verificar duplicidade sem diferenciar maiúsculas/minúsculas
             const identificador = entradaUsuario.toLowerCase();
-            // Extrai apenas o nome antes do '@' caso o usuário digite um e-mail
             const nomeExibicao = entradaUsuario.includes("@")
                 ? entradaUsuario.split("@")[0]
                 : entradaUsuario;
 
             const contas = obterContas();
 
-            // 1. Verifica se a conta já existe
             if (Object.prototype.hasOwnProperty.call(contas, identificador)) {
-                // Conta existe: valida a senha
                 if (contas[identificador].senha !== senha) {
                     if (loginFeedback) {
                         loginFeedback.textContent = "Senha incorreta para esta conta.";
@@ -96,7 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     loginFeedback.textContent = `Bem-vindo de volta, ${contas[identificador].nomeExibicao}.`;
                 }
             } else {
-                // 2. Conta não existe: cria uma nova conta e entra nela
                 contas[identificador] = {
                     nomeExibicao: nomeExibicao,
                     senha: senha,
@@ -111,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
-            // Fecha o modal do Bootstrap automaticamente após 900ms
             setTimeout(() => {
                 const modalInstance = bootstrap.Modal.getInstance(modalElement);
                 if (modalInstance) {
@@ -122,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Mapeia o id de cada botão de categoria ao respectivo arquivo HTML
+    // Rotas das páginas de categoria na pasta /categoria/
     const rotasCategorias = {
         cavaleiro: "./categoria/cavaleiro.html",
         historia: "./categoria/historia.html",
@@ -131,8 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
         bestiario: "./categoria/bestiario.html",
         personagens: "./categoria/personagens.html"
     };
-    
-    // Adiciona o redirecionamento ao clicar em cada botão da grade de categorias
+
     Object.entries(rotasCategorias).forEach(([idBotao, destinoHtml]) => {
         const botao = document.getElementById(idBotao);
         if (botao) {
@@ -141,16 +126,362 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
     });
-}); 
 
+    // ==================== Sistema de favoritos (multi-página) ====================
+    const STORAGE_FAVORITOS = "hallownest_favoritos";
+    const STORAGE_DESTINO_PENDENTE = "hallownest_destino_pendente";
+
+    const favoritesGridEl = document.getElementById("favoritesGrid");
+    const favoritesCountEl = document.getElementById("favoritesCount");
+    const favToggleButtons = document.querySelectorAll(".fav-toggle-btn");
+
+    function obterFavoritos() {
+        const salvo = localStorage.getItem(STORAGE_FAVORITOS);
+        return salvo ? JSON.parse(salvo) : [];
+    }
+
+    function salvarFavoritos(lista) {
+        localStorage.setItem(STORAGE_FAVORITOS, JSON.stringify(lista));
+    }
+
+    function formatarContadorDoisDigitos(total) {
+        return String(total).padStart(2, "0");
+    }
+
+    function estaEmSubpastaCategoria() {
+        return window.location.pathname.includes("/categoria/");
+    }
+
+    function obterPaginaAtualRelativa() {
+        const caminho = window.location.pathname;
+        if (caminho.includes("/categoria/")) {
+            const arquivo = caminho.split("/categoria/").pop();
+            return `categoria/${arquivo}`;
+        }
+        return "index.html";
+    }
+
+    function resolverCaminhoParaContextoAtual(caminhoRaiz) {
+        if (!caminhoRaiz || caminhoRaiz.startsWith("#") || caminhoRaiz.startsWith("http")) {
+            return caminhoRaiz;
+        }
+        const limpo = caminhoRaiz.replace(/^\.\//, "");
+        return estaEmSubpastaCategoria() ? `../${limpo}` : `./${limpo}`;
+    }
+
+    function atualizarBotoesFavorito() {
+        const favoritos = obterFavoritos();
+        const idsSalvos = new Set(favoritos.map((item) => item.id));
+
+        favToggleButtons.forEach((btn) => {
+            const estaSalvo = idsSalvos.has(btn.dataset.favId);
+            btn.classList.toggle("is-favorited", estaSalvo);
+            btn.innerHTML = estaSalvo
+                ? `<span>♥</span> Favoritado`
+                : `<span>♡</span> Favoritar`;
+        });
+    }
+
+    function focalizarElementoAlvo(seletor, aba) {
+        if (aba && typeof ativarAba === "function" && document.querySelector(`[data-tab-panel="${aba}"]`)) {
+            ativarAba(aba);
+        }
+
+        if (!seletor) return;
+
+        requestAnimationFrame(() => {
+            const elemento = document.querySelector(seletor);
+            if (elemento) {
+                elemento.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        });
+    }
+
+    function verificarNavegacaoPendente() {
+        const bruto = localStorage.getItem(STORAGE_DESTINO_PENDENTE);
+        if (!bruto) return;
+
+        localStorage.removeItem(STORAGE_DESTINO_PENDENTE);
+
+        try {
+            const destino = JSON.parse(bruto);
+            setTimeout(() => {
+                focalizarElementoAlvo(destino.alvo, destino.aba);
+            }, 120);
+        } catch {
+            // Ignora caso o registro esteja inválido
+        }
+    }
+
+    function navegarParaItemFavoritado(item) {
+        const paginaAtual = obterPaginaAtualRelativa();
+        const paginaDestino = (item.pagina || "index.html").replace(/^\.\//, "");
+        const alvoSeletor = item.alvo || (item.url && item.url.startsWith("#") ? item.url : "");
+
+        if (paginaAtual === paginaDestino) {
+            focalizarElementoAlvo(alvoSeletor, item.aba || "principal");
+            return;
+        }
+
+        localStorage.setItem(
+            STORAGE_DESTINO_PENDENTE,
+            JSON.stringify({
+                alvo: alvoSeletor,
+                aba: item.aba || "principal"
+            })
+        );
+
+        const urlFinal = resolverCaminhoParaContextoAtual(paginaDestino);
+        window.location.href = alvoSeletor ? `${urlFinal}${alvoSeletor}` : urlFinal;
+    }
+
+    function renderizarFavoritos() {
+        const favoritos = obterFavoritos();
+
+        if (favoritesCountEl) {
+            favoritesCountEl.textContent = formatarContadorDoisDigitos(favoritos.length);
+        }
+
+        if (!favoritesGridEl) return;
+        favoritesGridEl.innerHTML = "";
+
+        if (favoritos.length === 0) {
+            favoritesGridEl.innerHTML = `
+                <div class="col-12">
+                    <p class="favorites-empty">Nenhum registro favoritado no momento. Use o botão "Favoritar" nos artigos, categorias ou criaturas.</p>
+                </div>
+            `;
+            return;
+        }
+
+        favoritos.forEach((item) => {
+            const col = document.createElement("div");
+            col.className = "col-12 col-md-6 col-lg-4";
+
+            const hrefVisual = resolverCaminhoParaContextoAtual(item.pagina || "index.html") + (item.alvo || "");
+
+            col.innerHTML = `
+                <article class="favorite-card h-100">
+                    <div>
+                        <div class="favorite-card__top">
+                            <span class="favorite-card__category">${item.categoria}</span>
+                            <button type="button" class="fav-toggle-btn is-favorited" data-remove-fav-id="${item.id}" title="Remover dos favoritos">
+                                <span>♥</span> Salvo
+                            </button>
+                        </div>
+                        <h3 class="favorite-card__title">${item.titulo}</h3>
+                        <p class="favorite-card__summary">${item.resumo}</p>
+                    </div>
+                    <div class="favorite-card__footer">
+                        <a href="${hrefVisual}" class="favorite-card__open">Abrir Arquivo <span>→</span></a>
+                        <span class="favorite-card__diamond" aria-hidden="true">◇</span>
+                    </div>
+                </article>
+            `;
+
+            const linkAbrir = col.querySelector(".favorite-card__open");
+            if (linkAbrir) {
+                linkAbrir.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    navegarParaItemFavoritado(item);
+                });
+            }
+
+            const btnRemover = col.querySelector("[data-remove-fav-id]");
+            if (btnRemover) {
+                btnRemover.addEventListener("click", () => {
+                    alternarFavorito({ id: item.id });
+                });
+            }
+
+            favoritesGridEl.appendChild(col);
+        });
+    }
+
+    function alternarFavorito(dadosItem) {
+        const favoritos = obterFavoritos();
+        const indiceExistente = favoritos.findIndex((item) => item.id === dadosItem.id);
+
+        if (indiceExistente >= 0) {
+            favoritos.splice(indiceExistente, 1);
+        } else {
+            const paginaDetectada = dadosItem.pagina
+                ? dadosItem.pagina.replace(/^\.\//, "")
+                : obterPaginaAtualRelativa();
+
+            favoritos.push({
+                id: dadosItem.id,
+                titulo: dadosItem.titulo || "Artigo sem título",
+                categoria: dadosItem.categoria || "Arquivo",
+                resumo: dadosItem.resumo || "Registro preservado do acervo de Hallownest.",
+                pagina: paginaDetectada,
+                aba: dadosItem.aba || "principal",
+                alvo: dadosItem.alvo || "",
+                url: dadosItem.url || ""
+            });
+        }
+
+        salvarFavoritos(favoritos);
+        atualizarBotoesFavorito();
+        renderizarFavoritos();
+    }
+
+    favToggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            alternarFavorito({
+                id: btn.dataset.favId,
+                titulo: btn.dataset.favTitle,
+                categoria: btn.dataset.favCategory,
+                resumo: btn.dataset.favSummary,
+                pagina: btn.dataset.favPage,
+                aba: btn.dataset.favTab,
+                alvo: btn.dataset.favTarget,
+                url: btn.dataset.favUrl
+            });
+        });
+    });
+
+    atualizarBotoesFavorito();
+    renderizarFavoritos();
+    verificarNavegacaoPendente();
+
+    // ==================== Sistema de Feedback ====================
+    const STORAGE_FEEDBACKS = "hallownest_feedbacks";
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const ratingButtons = document.querySelectorAll(".feedback-rating__btn");
+    const ratingInput = document.getElementById("feedbackRating");
+    const feedbackStatusEl = document.getElementById("feedbackStatus");
+    const feedbackHistoryWrapper = document.getElementById("feedbackHistoryWrapper");
+    const feedbackHistoryList = document.getElementById("feedbackHistoryList");
+    const clearFeedbackHistoryBtn = document.getElementById("clearFeedbackHistoryBtn");
+
+    function obterFeedbacks() {
+        const salvo = localStorage.getItem(STORAGE_FEEDBACKS);
+        return salvo ? JSON.parse(salvo) : [];
+    }
+
+    function salvarFeedbacks(lista) {
+        localStorage.setItem(STORAGE_FEEDBACKS, JSON.stringify(lista));
+    }
+
+    function selecionarNota(nota) {
+        if (ratingInput) {
+            ratingInput.value = nota;
+        }
+        ratingButtons.forEach((btn) => {
+            btn.classList.toggle("is-selected", btn.dataset.rating === String(nota));
+        });
+    }
+
+    ratingButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            selecionarNota(btn.dataset.rating);
+            if (feedbackStatusEl && feedbackStatusEl.classList.contains("is-error")) {
+                feedbackStatusEl.textContent = "";
+                feedbackStatusEl.classList.remove("is-error");
+            }
+        });
+    });
+
+    function renderizarHistoricoFeedback() {
+        if (!feedbackHistoryWrapper || !feedbackHistoryList) return;
+        const lista = obterFeedbacks();
+
+        if (lista.length === 0) {
+            feedbackHistoryWrapper.classList.add("d-none");
+            feedbackHistoryList.innerHTML = "";
+            return;
+        }
+
+        feedbackHistoryWrapper.classList.remove("d-none");
+        feedbackHistoryList.innerHTML = "";
+
+        lista.forEach((item) => {
+            const div = document.createElement("div");
+            div.className = "feedback-history__item";
+            div.innerHTML = `
+                <div class="feedback-history__meta">
+                    <span>${item.assunto} • Nota ${item.nota}/5</span>
+                    <span>${item.autor} • ${item.data}</span>
+                </div>
+                <p class="feedback-history__text">${item.mensagem}</p>
+            `;
+            feedbackHistoryList.appendChild(div);
+        });
+    }
+
+    if (feedbackForm) {
+        feedbackForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const nota = ratingInput ? ratingInput.value : "";
+            const assunto = document.getElementById("feedbackSubject").value;
+            const mensagem = document.getElementById("feedbackMessage").value.trim();
+            const email = document.getElementById("feedbackEmail").value.trim();
+
+            if (!nota) {
+                if (feedbackStatusEl) {
+                    feedbackStatusEl.textContent = "Selecione uma nota de 1 a 5 antes de enviar.";
+                    feedbackStatusEl.classList.add("is-error");
+                }
+                return;
+            }
+
+            if (!assunto || !mensagem || !email) {
+                if (feedbackStatusEl) {
+                    feedbackStatusEl.textContent = "Preencha o assunto, a mensagem e o seu e-mail.";
+                    feedbackStatusEl.classList.add("is-error");
+                }
+                return;
+            }
+
+            const usuarioLogado = localStorage.getItem(STORAGE_USUARIO_ATIVO);
+            const autor = usuarioLogado || email;
+
+            const novoRegistro = {
+                id: `fb-${Date.now()}`,
+                nota,
+                assunto,
+                mensagem,
+                email,
+                autor,
+                data: new Date().toLocaleDateString("pt-BR")
+            };
+
+            const lista = obterFeedbacks();
+            lista.unshift(novoRegistro);
+            salvarFeedbacks(lista);
+
+            feedbackForm.reset();
+            selecionarNota("");
+
+            if (feedbackStatusEl) {
+                feedbackStatusEl.classList.remove("is-error");
+                feedbackStatusEl.textContent = "Relato enviado aos arquivos com sucesso. Obrigado pela contribuição!";
+            }
+
+            renderizarHistoricoFeedback();
+        });
+    }
+
+    if (clearFeedbackHistoryBtn) {
+        clearFeedbackHistoryBtn.addEventListener("click", () => {
+            localStorage.removeItem(STORAGE_FEEDBACKS);
+            renderizarHistoricoFeedback();
+            if (feedbackStatusEl) {
+                feedbackStatusEl.textContent = "";
+            }
+        });
+    }
+
+    renderizarHistoricoFeedback();
+});
 
 // ==================== Navegação entre abas ====================
-
-// Seleciona todos os links de navegação com data-tab e os painéis com data-tab-panel
 const tabLinks = document.querySelectorAll(".sub_nav a[data-tab]");
 const tabPanels = document.querySelectorAll("[data-tab-panel]");
 
-// Marca a aba clicada como ativa e oculta os demais painéis com d-none
 function ativarAba(nomeAba) {
     tabLinks.forEach((link) => {
         link.classList.toggle("active", link.dataset.tab === nomeAba);
@@ -161,7 +492,6 @@ function ativarAba(nomeAba) {
     });
 }
 
-// Intercepta os cliques nas abas para alternar o conteúdo sem recarregar a página
 tabLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
         event.preventDefault();
@@ -173,8 +503,6 @@ tabLinks.forEach((link) => {
 });
 
 // ==================== Sistema de discussões e comentários ====================
-
-// Chaves do localStorage e referências aos elementos da aba discussões
 const STORAGE_DISCUSSOES = "hallownest_discussoes";
 const STORAGE_USUARIO_ATIVO = "hallownest_user";
 
@@ -186,19 +514,15 @@ const closeThreadBtn = document.getElementById("closeThreadBtn");
 const commentForm = document.getElementById("commentForm");
 const commentAuthNotice = document.getElementById("commentAuthNotice");
 
-// Armazena o ID do tópico atualmente aberto na caixa de comentários
 let topicoSelecionadoId = null;
 
-// Retorna o nome do usuário logado atualmente (ou null se não estiver logado)
 function obterUsuarioLogado() {
     return localStorage.getItem(STORAGE_USUARIO_ATIVO);
 }
 
-// Habilita ou bloqueia os formulários de postagem e comentário conforme o login
 function atualizarAvisosAuth() {
     const usuario = obterUsuarioLogado();
 
-    // Atualiza o formulário de criação de novo post
     if (newDiscussionForm && discussionAuthNotice) {
         const titleInput = document.getElementById("discussionTitle");
         const bodyInput = document.getElementById("discussionBody");
@@ -217,7 +541,6 @@ function atualizarAvisosAuth() {
         }
     }
 
-    // Atualiza o formulário de envio de comentários
     if (commentForm && commentAuthNotice) {
         const inputTexto = document.getElementById("commentText");
         const btnComentar = commentForm.querySelector("button[type='submit']");
@@ -234,35 +557,29 @@ function atualizarAvisosAuth() {
     }
 }
 
-// Retorna o array de posts salvos no localStorage (inicia vazio)
 function obterTopicos() {
     const salvo = localStorage.getItem(STORAGE_DISCUSSOES);
     return salvo ? JSON.parse(salvo) : [];
 }
 
-// Salva a lista atualizada de posts no localStorage
 function salvarTopicos(topicos) {
     localStorage.setItem(STORAGE_DISCUSSOES, JSON.stringify(topicos));
 }
 
-// Formata o texto de contagem de respostas no singular ou plural
 function formatarRespostas(quantidade) {
     return `${quantidade} ${quantidade === 1 ? "resposta" : "respostas"}`;
 }
 
-// Renderiza visualmente todos os posts na lista da aba discussões
 function renderizarTopicos() {
     if (!discussionsListEl) return;
     const topicos = obterTopicos();
     discussionsListEl.innerHTML = "";
 
-    // Exibe aviso quando ainda não existe nenhum post publicado
     if (topicos.length === 0) {
         discussionsListEl.innerHTML = `<p class="discussion-empty">Nenhuma discussão publicada ainda. Crie o primeiro tópico acima.</p>`;
         return;
     }
 
-    // Monta cada item da lista com losango, título, autor e contador de respostas
     topicos.forEach((topico) => {
         const item = document.createElement("button");
         item.type = "button";
@@ -286,7 +603,6 @@ function renderizarTopicos() {
     });
 }
 
-// Abre o post clicado e renderiza sua mensagem inicial e todos os comentários
 function abrirTopico(topicId) {
     const topicos = obterTopicos();
     const topico = topicos.find((t) => t.id === topicId);
@@ -321,7 +637,6 @@ function abrirTopico(topicId) {
     threadBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// Registra o envio de um novo post vinculado à conta logada
 if (newDiscussionForm) {
     newDiscussionForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -356,7 +671,6 @@ if (newDiscussionForm) {
     });
 }
 
-// Registra o envio de um comentário no post aberto vinculado à conta logada
 if (commentForm) {
     commentForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -387,7 +701,6 @@ if (commentForm) {
     });
 }
 
-// Fecha a caixa de comentários do post aberto
 if (closeThreadBtn && threadBoxEl) {
     closeThreadBtn.addEventListener("click", () => {
         topicoSelecionadoId = null;
@@ -396,11 +709,5 @@ if (closeThreadBtn && threadBoxEl) {
     });
 }
 
-// Renderiza a lista inicial de posts e verifica o estado de login ao carregar
 renderizarTopicos();
 atualizarAvisosAuth();
-
-function obterTopicos() {
-    const salvo = localStorage.getItem(STORAGE_DISCUSSOES);
-    return salvo ? JSON.parse(salvo) : [];
-}
