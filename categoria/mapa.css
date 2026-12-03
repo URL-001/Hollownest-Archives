@@ -1,0 +1,344 @@
+/* Fontes temáticas Cinzel e Cormorant Garamond */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  color: #eef5f1;
+  background: #02080b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  --ink: #02080b;
+  --aqua: #84d5cf;
+  --mist: #dce9e6;
+  --muted: #91a6a7;
+  --gold: #b9a979;
+  --line: rgba(189, 220, 216, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--ink);
+  color: var(--mist);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.background-scene {
+  position: fixed;
+  z-index: -3;
+  inset: 0;
+  background-color: #041218;
+  background-image:
+    url("../image/background.jpg"),
+    radial-gradient(circle at 50% 18%, rgba(24, 74, 86, 0.5), #030c10 75%);
+  background-position: center 25%;
+  background-size: cover;
+  opacity: 0.62;
+}
+
+.background-vignette {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 10, 14, 0.32) 0%, rgba(2, 11, 15, 0.52) 55%, rgba(2, 8, 11, 0.78) 100%);
+}
+
+.page-frame {
+  position: relative;
+  width: min(100% - 32px, 1240px);
+  min-height: 100vh;
+  margin-inline: auto;
+  border-inline: 1px solid rgba(203, 229, 225, 0.14);
+  background: rgba(2, 11, 15, 0.42);
+}
+
+.corner {
+  position: absolute;
+  z-index: 3;
+  width: 70px;
+  height: 70px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.corner::before,
+.corner::after {
+  position: absolute;
+  content: "";
+  background: var(--gold);
+}
+
+.corner::before { top: 16px; left: 0; width: 52px; height: 1px; }
+.corner::after { top: 0; left: 16px; width: 1px; height: 52px; }
+.corner--tl { top: 0; left: 0; }
+.corner--tr { top: 0; right: 0; transform: rotate(90deg); }
+.corner--bl { bottom: 0; left: 0; transform: rotate(-90deg); }
+.corner--br { right: 0; bottom: 0; transform: rotate(180deg); }
+
+.page-header {
+  padding: 24px 48px 0;
+}
+
+.nav-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: Cinzel, Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 160ms ease;
+}
+
+.nav-pill-link:hover {
+  color: #ffffff;
+}
+
+.page-main {
+  padding: 44px 48px 86px;
+}
+
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 54px;
+}
+
+.page-eyebrow {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.page-hero h1 {
+  margin: 0;
+  color: #f1f6f4;
+  font-family: Cinzel, Georgia, serif;
+  font-size: clamp(32px, 4.6vw, 54px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ornamental-rule {
+  display: flex;
+  width: min(320px, 75vw);
+  align-items: center;
+  gap: 12px;
+  margin-block: 22px;
+  color: var(--gold);
+}
+
+.ornamental-rule span {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.ornamental-rule span:last-child {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+
+.ornamental-rule i {
+  font-size: 8px;
+  font-style: normal;
+  transform: rotate(45deg);
+}
+
+.page-intro {
+  max-width: 600px;
+  margin: 0;
+  color: #c5d5d4;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+/* Cartão do Mapa Geral */
+.map-overview {
+  border: 1px solid rgba(185, 218, 214, 0.2);
+  background: linear-gradient(180deg, rgba(6, 22, 28, 0.78), rgba(3, 12, 16, 0.94));
+}
+
+.map-overview__header {
+  padding: 22px 28px;
+  border-bottom: 1px solid rgba(185, 218, 214, 0.14);
+}
+
+.map-eyebrow {
+  color: var(--gold);
+  font-family: Cinzel, Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.map-overview__header h2 {
+  margin: 4px 0 0;
+  color: #f1f6f4;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.map-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 28px;
+  background: radial-gradient(circle at 50% 50%, rgba(132, 213, 207, 0.08), rgba(2, 8, 11, 0.88) 80%);
+}
+
+.map-canvas__img {
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Cabeçalho de seção */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-num {
+  color: var(--gold);
+  font-family: Cinzel, Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.section-header h2 {
+  margin: 0;
+  color: #eef5f2;
+  font-family: Cinzel, Georgia, serif;
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Cards de regiões */
+.region-card {
+  padding: 24px 26px;
+  border: 1px solid rgba(185, 218, 214, 0.18);
+  background: linear-gradient(180deg, rgba(6, 22, 28, 0.74), rgba(3, 12, 16, 0.94));
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.region-card:hover {
+  border-color: rgba(132, 213, 207, 0.45);
+  transform: translateY(-2px);
+}
+
+.region-zone {
+  color: var(--gold);
+  font-family: Cinzel, Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.region-card h3 {
+  margin: 4px 0 10px;
+  color: #f1f6f4;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.region-card p {
+  margin: 0;
+  color: #b7c8c7;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.fav-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid rgba(185, 218, 214, 0.25);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-family: Cinzel, Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.fav-toggle-btn:hover,
+.fav-toggle-btn.is-favorited {
+  border-color: var(--aqua);
+  color: #ffffff;
+  background: rgba(132, 213, 207, 0.14);
+}
+
+.page-footer {
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  background: rgba(2, 8, 11, 0.88);
+}
+
+.footer__crest {
+  margin-bottom: 12px;
+  color: var(--gold);
+  font-size: 24px;
+}
+
+.page-footer p {
+  margin: 0;
+  color: #c2d1cf;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.page-footer small {
+  margin-top: 8px;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 680px) {
+  .page-header,
+  .page-main {
+    padding-inline: 20px;
+  }
+}
