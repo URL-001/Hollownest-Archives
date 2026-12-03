@@ -1,11 +1,296 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hallownest Archives - Cavaleiro</title>
+    <!-- Bootstrap 5.3 via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Folha de estilos específica da página do Cavaleiro -->
+    <link rel="stylesheet" href="./cavaleiro.css">
+    <!-- Scripts do Bootstrap e sistema compartilhado da Wiki -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script src="../script.js" defer></script>
+    <title>Hallownest Archives - O Cavaleiro</title>
 </head>
 <body>
-    <!-- Em desenvolvimento -->
+    <div class="site-shell">
+        <!-- Camadas de fundo -->
+        <div class="background-scene"></div>
+        <div class="background-vignette"></div>
+
+        <!-- Moldura principal -->
+        <div class="page-frame container-fluid px-0">
+            <!-- Ornamentos dos cantos -->
+            <div class="corner corner--tl"></div>
+            <div class="corner corner--tr"></div>
+            <div class="corner corner--bl"></div>
+            <div class="corner corner--br"></div>
+
+            <!-- Barra superior -->
+            <header class="page-header container-fluid">
+                <div class="row align-items-center w-100 mx-0 g-3">
+                    <div class="col-12 col-sm-6 d-flex justify-content-center justify-content-sm-start">
+                        <a href="../index.html#categorias" class="nav-pill-link text-decoration-none">
+                            <span>←</span> Voltar para Explorar
+                        </a>
+                    </div>
+                    <div class="col-12 col-sm-6 d-flex justify-content-center justify-content-sm-end">
+                        <a href="../index.html#favoritos" class="nav-pill-link text-decoration-none">
+                            <span>♡</span> Favoritos
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Conteúdo principal -->
+            <main class="page-main container-fluid">
+                <!-- Cabeçalho da seção -->
+                <section class="page-hero text-center">
+                    <p class="page-eyebrow">O Receptáculo Errante</p>
+                    <h1>O Cavaleiro</h1>
+
+                    <div class="ornamental-rule">
+                        <span></span><i>◆</i><span></span>
+                    </div>
+
+                    <p class="page-intro">
+                        Um viajante silencioso nascido do Vazio que retorna às profundezas de Hallownest para enfrentar a Infecção e descobrir seu propósito.
+                    </p>
+                </section>
+
+                <!-- Ficha principal do Cavaleiro -->
+                <section id="ficha-cavaleiro" class="knight-overview mb-5">
+                    <div class="row g-0 align-items-center">
+                        <!-- Retrato -->
+                        <div class="col-12 col-lg-4">
+                            <div class="knight-portrait">
+                                <img src="../image/knight.webp" alt="O Cavaleiro">
+                            </div>
+                        </div>
+
+                        <!-- Atributos e resumo -->
+                        <div class="col-12 col-lg-8">
+                            <div class="knight-summary">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <span class="knight-tag">Protagonista • Nascido do Vazio</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="cavaleiro-ficha"
+                                        data-fav-title="O Cavaleiro (Ficha)"
+                                        data-fav-category="O Cavaleiro"
+                                        data-fav-summary="Receptáculo silencioso armado com o Ferrão e artes da Alma e do Vazio."
+                                        data-fav-page="categoria/cavaleiro.html"
+                                        data-fav-target="#ficha-cavaleiro"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+
+                                <h2>O Receptáculo Silencioso</h2>
+                                <p>
+                                    Sem voz para clamar e sem mente para ser corrompida pela luz esquecida, o Cavaleiro atravessa ruínas abandonadas, canalizando Alma coletada em combate para curar sua casca ou lançar feitiços devastadores.
+                                </p>
+
+                                <div class="row g-3 mt-3">
+                                    <div class="col-6 col-md-3">
+                                        <div class="stat-box">
+                                            <span>Arma</span>
+                                            <strong>Ferrão</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="stat-box">
+                                            <span>Origem</span>
+                                            <strong>O Abismo</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="stat-box">
+                                            <span>Energia</span>
+                                            <strong>Alma &amp; Sombra</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="stat-box">
+                                            <span>Máscaras</span>
+                                            <strong>5 a 9</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Habilidades e Equipamentos -->
+                <section class="section-block">
+                    <div class="section-header">
+                        <span class="section-num">01</span>
+                        <h2>Habilidades e Relíquias</h2>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Ferrão -->
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article id="hab-ferrao" class="ability-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="ability-type">Combate Físico</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="cavaleiro-ferrao"
+                                        data-fav-title="O Ferrão"
+                                        data-fav-category="O Cavaleiro"
+                                        data-fav-summary="Arma tradicional de Hallownest, forjada e aprimorada com Minério Pálido."
+                                        data-fav-page="categoria/cavaleiro.html"
+                                        data-fav-target="#hab-ferrao"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>O Ferrão</h3>
+                                <p>
+                                    Lâmina tradicional utilizada pelos guerreiros de Hallownest. Pode ser reforjada pelo Forjador de Ferrões usando Minério Pálido até alcançar o Ferrão Puro.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Manto de Asa de Mariposa -->
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article id="hab-manto" class="ability-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="ability-type">Mobilidade</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="cavaleiro-manto"
+                                        data-fav-title="Manto de Asa de Mariposa"
+                                        data-fav-category="O Cavaleiro"
+                                        data-fav-summary="Permite avançar rapidamente no ar ou no solo para desviar de ataques."
+                                        data-fav-page="categoria/cavaleiro.html"
+                                        data-fav-target="#hab-manto"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Manto de Asa de Mariposa</h3>
+                                <p>
+                                    Tecido com fios leves das mariposas do reino, permite impulsionar o corpo para frente em pleno ar, alcançando plataformas distantes.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Garra de Louva-a-Deus -->
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article id="hab-garra" class="ability-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="ability-type">Mobilidade</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="cavaleiro-garra"
+                                        data-fav-title="Garra de Louva-a-Deus"
+                                        data-fav-category="O Cavaleiro"
+                                        data-fav-summary="Relíquia esculpida em osso que permite agarrar e saltar pelas paredes."
+                                        data-fav-page="categoria/cavaleiro.html"
+                                        data-fav-target="#hab-garra"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Garra de Louva-a-Deus</h3>
+                                <p>
+                                    Relíquia da tribo dos Louva-a-Deus que concede agilidade vertical para escalar poços profundos e muralhas íngremes.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Espírito Vingativo -->
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article id="hab-espirito" class="ability-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="ability-type">Feitiço de Alma</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="cavaleiro-espirito"
+                                        data-fav-title="Espírito Vingativo"
+                                        data-fav-category="O Cavaleiro"
+                                        data-fav-summary="Projétil de Alma concentrada que atravessa inimigos à distância."
+                                        data-fav-page="categoria/cavaleiro.html"
+                                        data-fav-target="#hab-espirito"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Espírito Vingativo</h3>
+                                <p>
+                                    Conjura um espectro de Alma pura que avança em linha reta, atingindo inimigos fora do alcance do Ferrão.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Mergulho Desolador -->
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article id="hab-mergulho" class="ability-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="ability-type">Feitiço de Alma</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="cavaleiro-mergulho"
+                                        data-fav-title="Mergulho Desolador"
+                                        data-fav-category="O Cavaleiro"
+                                        data-fav-summary="Impacto vertical que rompe pisos frágeis e gera ondas de choque."
+                                        data-fav-page="categoria/cavaleiro.html"
+                                        data-fav-target="#hab-mergulho"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Mergulho Desolador</h3>
+                                <p>
+                                    Arremessa o Cavaleiro contra o solo com força concentrada, destruindo passagens rachadas e causando dano em área.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Coração de Cristal -->
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article id="hab-cristal" class="ability-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="ability-type">Relíquia Antiga</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="cavaleiro-cristal"
+                                        data-fav-title="Coração de Cristal"
+                                        data-fav-category="O Cavaleiro"
+                                        data-fav-summary="Núcleo energético que impulsiona o Cavaleiro horizontalmente pelo ar."
+                                        data-fav-page="categoria/cavaleiro.html"
+                                        data-fav-target="#hab-cristal"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Coração de Cristal</h3>
+                                <p>
+                                    Núcleo de energia extraído das minas do Pico de Cristal que permite cruzar abismos imensos em alta velocidade.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Rodapé -->
+            <footer class="page-footer container-fluid">
+                <div class="footer__crest" aria-hidden="true">❖</div>
+                <p>Nenhum custo é alto demais.</p>
+                <small>&copy; 2026 Uriel Fellype e Matheus Logan. Todos os direitos reservados</small>
+            </footer>
+        </div>
+    </div>
 </body>
 </html>
