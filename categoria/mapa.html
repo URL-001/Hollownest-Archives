@@ -1,11 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hallownest Archives - Historia</title>
+    <!-- Bootstrap 5.3 via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Folha de estilos específica do Mapa -->
+    <link rel="stylesheet" href="./mapa.css">
+    <!-- Scripts do Bootstrap e sistema compartilhado da Wiki -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script src="../script.js" defer></script>
+    <title>Hallownest Archives - Mapa e Regiões</title>
 </head>
 <body>
-    <!-- Em desenvolvimento -->
+    <div class="site-shell">
+        <!-- Camadas de fundo -->
+        <div class="background-scene"></div>
+        <div class="background-vignette"></div>
+
+        <!-- Moldura principal -->
+        <div class="page-frame container-fluid px-0">
+            <!-- Ornamentos dos cantos -->
+            <div class="corner corner--tl"></div>
+            <div class="corner corner--tr"></div>
+            <div class="corner corner--bl"></div>
+            <div class="corner corner--br"></div>
+
+            <!-- Barra superior -->
+            <header class="page-header container-fluid">
+                <div class="row align-items-center w-100 mx-0 g-3">
+                    <div class="col-12 col-sm-6 d-flex justify-content-center justify-content-sm-start">
+                        <a href="../index.html#categorias" class="nav-pill-link text-decoration-none">
+                            <span>←</span> Voltar para Explorar
+                        </a>
+                    </div>
+                    <div class="col-12 col-sm-6 d-flex justify-content-center justify-content-sm-end">
+                        <a href="../index.html#favoritos" class="nav-pill-link text-decoration-none">
+                            <span>♡</span> Favoritos
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Conteúdo principal -->
+            <main class="page-main container-fluid">
+                <!-- Título e introdução -->
+                <section class="page-hero text-center">
+                    <p class="page-eyebrow">Cartografia de Cornifer</p>
+                    <h1>Mapa de Hallownest</h1>
+
+                    <div class="ornamental-rule">
+                        <span></span><i>◆</i><span></span>
+                    </div>
+
+                    <p class="page-intro">
+                        Explore as principais regiões subterrâneas, rotas de besouro e terras esquecidas que compõem o reino sob Dirtmouth.
+                    </p>
+                </section>
+
+                <!-- Cartão do Mapa Geral -->
+                <section id="mapa-geral" class="map-overview mb-5">
+                    <div class="map-overview__header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <span class="map-eyebrow">Cartografia Completa</span>
+                            <h2>Visão Geral do Reino</h2>
+                        </div>
+                        <button
+                            type="button"
+                            class="fav-toggle-btn"
+                            data-fav-id="mapa-geral"
+                            data-fav-title="Mapa de Hallownest"
+                            data-fav-category="Mapa"
+                            data-fav-summary="Cartografia geral das regiões interconectadas sob Dirtmouth."
+                            data-fav-page="categoria/mapa.html"
+                            data-fav-target="#mapa-geral"
+                        >
+                            <span>♡</span> Favoritar
+                        </button>
+                    </div>
+
+                    <div class="map-canvas">
+                        <img src="../image/mapa.webp" alt="Mapa Geral de Hallownest" class="map-canvas__img">
+                    </div>
+                </section>
+
+                <!-- Regiões do Reino -->
+                <section class="regions-section">
+                    <div class="section-header">
+                        <span class="section-num">01</span>
+                        <h2>Regiões Principais</h2>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Dirtmouth -->
+                        <div class="col-12 col-md-6">
+                            <article id="regiao-dirtmouth" class="region-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="region-zone">Superfície • Porto Seguro</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="regiao-dirtmouth"
+                                        data-fav-title="Dirtmouth"
+                                        data-fav-category="Mapa"
+                                        data-fav-summary="Cidade silenciosa na superfície que serve como ponto de partida."
+                                        data-fav-page="categoria/mapa.html"
+                                        data-fav-target="#regiao-dirtmouth"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Dirtmouth</h3>
+                                <p>
+                                    Vila tranquila sob o céu cinzento na entrada de Hallownest. Abriga comerciantes importantes e o poço que dá acesso às profundezas.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Caminho Verde -->
+                        <div class="col-12 col-md-6">
+                            <article id="regiao-caminho-verde" class="region-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="region-zone">Oeste • Floresta Exuberante</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="regiao-caminho-verde"
+                                        data-fav-title="Caminho Verde"
+                                        data-fav-category="Mapa"
+                                        data-fav-summary="Região coberta por vegetação densa, lagos ácidos e antigos caminhos."
+                                        data-fav-page="categoria/mapa.html"
+                                        data-fav-target="#regiao-caminho-verde"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Caminho Verde</h3>
+                                <p>
+                                    Uma região viva tomada por musgo, folhas e piscinas de ácido, protegida por criaturas da flora e onde Hornet cruza o caminho do Cavaleiro.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Cidade das Lágrimas -->
+                        <div class="col-12 col-md-6">
+                            <article id="regiao-cidade-lagrimas" class="region-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="region-zone">Centro • Capital do Reino</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="regiao-cidade-lagrimas"
+                                        data-fav-title="Cidade das Lágrimas"
+                                        data-fav-category="Mapa"
+                                        data-fav-summary="A antiga capital de Hallownest, banhada por chuva eterna vinda do Lago Azul."
+                                        data-fav-page="categoria/mapa.html"
+                                        data-fav-target="#regiao-cidade-lagrimas"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Cidade das Lágrimas</h3>
+                                <p>
+                                    O coração arquitetônico de Hallownest, onde torres altas, elevadores e o Santuário das Almas permanecem sob uma chuva incessante.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Pico de Cristal -->
+                        <div class="col-12 col-md-6">
+                            <article id="regiao-pico-cristal" class="region-card h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <span class="region-zone">Nordeste • Minas Cintilantes</span>
+                                    <button
+                                        type="button"
+                                        class="fav-toggle-btn"
+                                        data-fav-id="regiao-pico-cristal"
+                                        data-fav-title="Pico de Cristal"
+                                        data-fav-category="Mapa"
+                                        data-fav-summary="Montanha escavada repleta de cristais rosados que emitem energia."
+                                        data-fav-page="categoria/mapa.html"
+                                        data-fav-target="#regiao-pico-cristal"
+                                    >
+                                        <span>♡</span> Favoritar
+                                    </button>
+                                </div>
+                                <h3>Pico de Cristal</h3>
+                                <p>
+                                    Antigas minas situadas acima da Encruzilhada, cheias de mecanismos industriais abandonados e cristais que ressoam com energia.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Rodapé -->
+            <footer class="page-footer container-fluid">
+                <div class="footer__crest" aria-hidden="true">❖</div>
+                <p>Nenhum custo é alto demais.</p>
+                <small>&copy; 2026 Uriel Fellype e Matheus Logan. Todos os direitos reservados</small>
+            </footer>
+        </div>
+    </div>
 </body>
 </html>
